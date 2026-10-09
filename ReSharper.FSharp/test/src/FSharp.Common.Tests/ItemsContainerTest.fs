@@ -55,7 +55,7 @@ let createContainerWithParts (parts: (RdProjectProperty list * AnItem list) list
                 let metadata =
                     match item.Link with
                     | null -> []
-                    | link -> [RdProjectMetadata("Link", link, null, false)]
+                    | link -> [RdProjectMetadata("Link", link, null, null, false)]
                 RdProjectItem(item.ItemType, evaluatedInclude, String.Empty, item.FromWildcard, item.Origin, metadata.ToList(id)))
         RdProject(properties.ToList(id), rdItems.ToList(id), List(), List(), List(), List(), List())
 
