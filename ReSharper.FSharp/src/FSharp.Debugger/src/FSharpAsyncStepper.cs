@@ -13,6 +13,7 @@ using JetBrains.Rider.Model.DebuggerWorkerToHost;
 using JetBrains.UI.Interop;
 using JetBrains.Util;
 using Mono.Debugging.Autofac;
+using Mono.Debugging.Backend.Threads;
 using Mono.Debugging.Client;
 using Mono.Debugging.Client.Events;
 using Mono.Debugging.Client.Steppers;
