@@ -113,7 +113,6 @@ public class FSharpAsyncStepper(CorDebuggerSession session, DebuggerWorkerToHost
     if (breakpoints.Count > 0)
     {
       myBreakpoints = breakpoints;
-      session.ThreadsManager.ContinueWithTimeStamp();
       return true;
     }
 
@@ -196,8 +195,13 @@ public class FSharpAsyncStepper(CorDebuggerSession session, DebuggerWorkerToHost
     myBreakpoints.ForEach(b => b.Activate(false));
     myBreakpoints = null;
 
+    // TODO: when setting thread of the TargetEventArgs do we still need to call SetActiveThread here?
     session.ThreadsManager.SetActiveThread(thread);
-    session.OnTargetEvent(new TargetEventArgs(TargetEventType.TargetStepCompleted));
+    session.OnTargetEvent(new TargetEventArgs(TargetEventType.TargetStepCompleted)
+    {
+      IsStopEvent = true,
+      Thread = session.ThreadsManager.GetThread(thread)
+    });
 
     return HandleBreakpointResult.Handled;
   }
