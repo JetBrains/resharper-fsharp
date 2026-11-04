@@ -13,7 +13,6 @@ using JetBrains.Rider.Model.DebuggerWorkerToHost;
 using JetBrains.UI.Interop;
 using JetBrains.Util;
 using Mono.Debugging.Autofac;
-using Mono.Debugging.Backend.Threads;
 using Mono.Debugging.Client;
 using Mono.Debugging.Client.Events;
 using Mono.Debugging.Client.Steppers;
@@ -195,8 +194,6 @@ public class FSharpAsyncStepper(CorDebuggerSession session, DebuggerWorkerToHost
     myBreakpoints.ForEach(b => b.Activate(false));
     myBreakpoints = null;
 
-    // TODO: when setting thread of the TargetEventArgs do we still need to call SetActiveThread here?
-    session.ThreadsManager.SetActiveThread(thread);
     session.OnTargetEvent(new TargetEventArgs(TargetEventType.TargetStepCompleted)
     {
       IsStopEvent = true,
