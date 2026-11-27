@@ -4,6 +4,7 @@
     <dependencies>
       <plugin id="com.jetbrains.rider.fsharp"/>
       <module name="intellij.database.sql.core.impl"/>
+      <module name="intellij.database.sql.psi"/>
       <module name="intellij.platform.core"/>
       <module name="intellij.platform.lang"/>
       <module name="intellij.platform.lang.impl"/>
