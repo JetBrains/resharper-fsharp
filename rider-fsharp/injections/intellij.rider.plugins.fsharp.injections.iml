@@ -15,6 +15,7 @@
     <orderEntry type="module" module-name="intellij.rider.languages" />
     <orderEntry type="module" module-name="intellij.platform.lang.impl" />
     <orderEntry type="module" module-name="intellij.database.sql.core.impl" />
+    <orderEntry type="module" module-name="intellij.database.sql.psi" />
     <orderEntry type="module" module-name="intellij.platform.lang" />
     <orderEntry type="module" module-name="intellij.rider.plugins.appender.lang" />
     <orderEntry type="module" module-name="intellij.rider.plugins.appender.database" />

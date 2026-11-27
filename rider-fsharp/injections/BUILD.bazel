@@ -27,6 +27,7 @@ jvm_library(
         "//rider/languages",
         "@community//platform/lang-impl",
         "//dbe/sql/core-impl:database-sql-core-impl",
+        "//dbe/sql/psi",
         "@community//platform/lang-api:lang",
         "//rider/plugins/plugins-appender/lang",
         "//rider/plugins/plugins-appender/database",
