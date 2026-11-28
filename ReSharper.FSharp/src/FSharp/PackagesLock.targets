@@ -8,11 +8,11 @@
     <PackageLock Include="JetBrains.Build.Platform.DistributedCache" Version="1.2.20261111.271" />
     <PackageLock Include="JetBrains.FSharp.Compiler.Service" Version="2026.3.3" />
     <PackageLock Include="JetBrains.HabitatDetector" Version="1.5.1" />
-    <PackageLock Include="JetBrains.Lifetimes" Version="2026.3.2" />
+    <PackageLock Include="JetBrains.Lifetimes" Version="2027.1.0" />
     <PackageLock Include="JetBrains.NetFxBridge" Version="0.0.15" />
     <PackageLock Include="JetBrains.NuGet.Packaging" Version="7.11.20261006.180" />
     <PackageLock Include="JetBrains.NuGet.Versioning" Version="7.11.20261006.180" />
-    <PackageLock Include="JetBrains.RdFramework" Version="2026.3.2" />
+    <PackageLock Include="JetBrains.RdFramework" Version="2027.1.0" />
     <PackageLock Include="JetBrains.ReSharper.TestRunner.Abstractions" Version="2.16.1" />
     <PackageLock Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" IsDevelopmentDependency="True" />
     <PackageLock Include="Newtonsoft.Json" Version="13.0.3" />
