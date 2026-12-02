@@ -8,7 +8,6 @@ open JetBrains.Application.Parts
 open JetBrains.Diagnostics
 open JetBrains.DocumentModel
 open JetBrains.ProjectModel
-open JetBrains.IDE.UI.Extensions.Validation
 open JetBrains.ReSharper.Feature.Services.Refactorings.Specific.Rename
 open JetBrains.ReSharper.Plugins.FSharp.Psi
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Features.Util
@@ -27,6 +26,7 @@ open JetBrains.ReSharper.Refactorings.Rename
 open JetBrains.ReSharper.Refactorings.Rename.Pages
 open JetBrains.ReSharper.Refactorings.RenameModel
 open JetBrains.Util
+open JetBrains.ViewModels.UI.Extensions.Validation
 
 [<AutoOpen>]
 module Util =
