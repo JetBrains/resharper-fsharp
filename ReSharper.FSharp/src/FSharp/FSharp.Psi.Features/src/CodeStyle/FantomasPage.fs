@@ -14,7 +14,7 @@ open JetBrains.ReSharper.Resources.Resources.Icons
 open JetBrains.IDE.UI.Extensions
 open JetBrains.Rider.Model
 open JetBrains.Rider.Model.UIAutomation
-open JetBrains.ViewModels.UI.Extensions.Validation
+open JetBrains.IDE.UI.Extensions.Validation
 
 [<OptionsPage(nameof(FantomasPage), "Fantomas", typeof<PsiFeaturesUnsortedOptionsThemedIcons.Indent>)>]
 type FantomasPage(lifetime, smartContext: OptionsSettingsSmartContext, optionsPageContext: OptionsPageContext,
