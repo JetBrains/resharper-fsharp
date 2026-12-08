@@ -7,6 +7,6 @@ namespace JetBrains.ReSharper.Plugins.FSharp.RiderPlugin;
 [ZoneActivator]
 [ZoneMarker]
 public class FSharpLanguageZoneDeactivator(RiderPluginManager riderPluginManager)
-  : RiderPluginZoneActivator(riderPluginManager, pluginId: "com.jetbrains.rider.fsharp"),
+  : RiderPluginZoneActivator(riderPluginManager, FSharpPlugin.Id),
     IDeactivateDynamic<ILanguageFSharpZone>,
     IRequire<IRiderBackendSharedFeatureEnvironmentZone>;

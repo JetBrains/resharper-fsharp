@@ -20,7 +20,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Annotations
       myAnnotations = new OneToSetMap<string, VirtualFileSystemPath>(StringComparer.OrdinalIgnoreCase);
 
       var executingFolder = Assembly.GetExecutingAssembly().TryGetPath().ToVirtualFileSystemPath().Parent;
-      var annotationsFolder = executingFolder / "Extensions" / "com.jetbrains.rider.fsharp" / "annotations";
+      var annotationsFolder = executingFolder / "Extensions" / FSharpPlugin.Id / "annotations";
       if (!annotationsFolder.ExistsDirectory) return;
 
       foreach (var file in annotationsFolder.GetChildFiles()) myAnnotations.Add(file.NameWithoutExtension, file);

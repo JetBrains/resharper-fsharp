@@ -23,7 +23,7 @@ public class CopyFSharpAnnotations
             {
                 return new SubplatformFileForPackaging(
                     subplatform.Name,
-                    ImmutableFileItem.CreateFromDisk(path).WithRelativePath((RelativePath)"Extensions" / "com.jetbrains.rider.fsharp" / "annotations" / path.Name));
+                    ImmutableFileItem.CreateFromDisk(path).WithRelativePath((RelativePath)"Extensions" / FSharpPlugin.Id / "annotations" / path.Name));
             }
         }
 
