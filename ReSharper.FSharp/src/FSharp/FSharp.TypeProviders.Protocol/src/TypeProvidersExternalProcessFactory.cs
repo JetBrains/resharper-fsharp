@@ -43,7 +43,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
     }
 
     [CanBeNull]
-    public TypeProvidersExternalProcess Create(Lifetime lifetime,
+    public TypeProvidersExternalProcess Create(Lifetime lifetime, FileSystemPath hostDirectory,
       [CanBeNull] string requestingProjectOutputPath, bool isInternalMode, string logPrefix)
     {
       var toolset = myToolset.GetDotNetCoreToolset();
@@ -87,6 +87,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
         myShellLocks,
         mySolutionProcessStartInfoPatcher,
         runtimeRequest,
+        hostDirectory,
         toolset,
         isInternalMode,
         myLoggerModel,

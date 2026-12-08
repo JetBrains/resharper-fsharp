@@ -22,6 +22,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
     TypeProvidersExternalProcess : ProtocolExternalProcess<RdFSharpTypeProvidersModel, TypeProvidersConnection>
   {
     private readonly JetProcessRuntimeRequest myRequest;
+    private readonly FileSystemPath myHostDirectory;
     private readonly DotNetCoreToolset myToolset;
     private readonly bool myIsInternalMode;
     private readonly LoggerModel myLoggerModel;
@@ -29,18 +30,6 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
     private Lifetime myLifetime;
 
     protected override string Name => "Out-of-Process TypeProviders";
-
-    private static FileSystemPath TypeProvidersDirectory
-    {
-      get
-      {
-        var assemblyDir = typeof(TypeProvidersExternalProcess).Assembly.GetDirectory();
-        var hostDirectoryCandidates = new[] { assemblyDir / "typeProviders", assemblyDir.Parent / "typeProviders" };
-
-        // In the monorepo, assemblies are located in a shared folder
-        return hostDirectoryCandidates.FirstOrDefault(directory => directory.ExistsDirectory) ?? assemblyDir;
-      }
-    }
 
     protected override RdFSharpTypeProvidersModel CreateModel(Lifetime lifetime, IProtocol protocol)
     {
@@ -67,8 +56,8 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
 
     protected override ProcessStartInfo GetProcessStartInfo(Lifetime lifetime, int port) =>
       myRequest.RuntimeType == JetProcessRuntimeType.DotNetCore
-        ? GetCoreProcessStartInfo(port, TypeProvidersDirectory)
-        : GetFrameworkProcessStartInfo(port, TypeProvidersDirectory);
+        ? GetCoreProcessStartInfo(port, myHostDirectory)
+        : GetFrameworkProcessStartInfo(port, myHostDirectory);
 
     private ProcessStartInfo GetCoreProcessStartInfo(int port, FileSystemPath basePath)
     {
@@ -151,11 +140,12 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
     }
 
     public TypeProvidersExternalProcess(Lifetime lifetime, ILogger logger, IShellLocks locks,
-      IProcessStartInfoPatcher processInfoPatcher, JetProcessRuntimeRequest request, DotNetCoreToolset toolset,
-      bool isInternalMode, LoggerModel loggerModel, string logPrefix)
+      IProcessStartInfoPatcher processInfoPatcher, JetProcessRuntimeRequest request, FileSystemPath hostDirectory,
+      DotNetCoreToolset toolset, bool isInternalMode, LoggerModel loggerModel, string logPrefix)
       : base(lifetime, logger, locks, processInfoPatcher, request, InteractionContext.SolutionContext)
     {
       myRequest = request;
+      myHostDirectory = hostDirectory;
       myToolset = toolset;
       myIsInternalMode = isInternalMode;
       myLoggerModel = loggerModel;

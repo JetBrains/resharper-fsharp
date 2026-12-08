@@ -1,6 +1,4 @@
-using System;
 using JetBrains.Application.BuildScript.Compile;
-using JetBrains.Application.BuildScript.PackageSpecification;
 using JetBrains.Application.BuildScript.Solution;
 using JetBrains.Build;
 using JetBrains.Rider.Backend.BuildScript;
@@ -15,61 +13,25 @@ public class FSharpInRiderProduct
 {
   public static readonly SubplatformName ThisSubplatformName = new((RelativePath)"Plugins" / "resharper-fsharp" / "ReSharper.FSharp" / "src" / "FSharp.RiderPlugin");
 
-  public static readonly RelativePath DotFilesFolder = RiderLocations.DotFilesFolder;
+  public static readonly RelativePath PluginFolder = RiderLocations.PluginsFolder / "rider-fsharp";
 
   public const string ProductTechnicalName = "FSharp";
 
   [BuildStep]
-  public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc)
-  {
-    if (!allassSrc.Has(ThisSubplatformName))
-      return Array.Empty<SubplatformComponentForPackagingFast>();
-
-    return new[]
-    {
-      new SubplatformComponentForPackagingFast
-      (
-        ThisSubplatformName,
-        new JetPackageMetadata
-        {
-          Spec = new JetSubplatformSpec
-          {
-            ComplementedProductName = RiderConstants.ProductTechnicalName
-          }
-        }
-      )
-    };
-  }
+  public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc) =>
+    RiderProductComponents.CreateIfOnSources(allassSrc, ThisSubplatformName);
 
   public class Debugger
   {
     public static readonly SubplatformName DebuggerSubplatformName = new((RelativePath)"Plugins" / "resharper-fsharp" / "ReSharper.FSharp" / "src" / "FSharp.Debugger");
 
-    public static readonly RelativePath DebuggerFolder = @"plugins\rider-plugins-fsharp\dotnetDebuggerWorker";
+    public static readonly RelativePath DebuggerFolder = PluginFolder / "dotnetDebuggerWorker";
 
     public const string ProductTechnicalName = "FSharp.Debugger";
 
     [BuildStep]
-    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc)
-    {
-      if (!allassSrc.Has(DebuggerSubplatformName))
-        return Array.Empty<SubplatformComponentForPackagingFast>();
-
-      return new[]
-      {
-        new SubplatformComponentForPackagingFast
-        (
-          DebuggerSubplatformName,
-          new JetPackageMetadata
-          {
-            Spec = new JetSubplatformSpec
-            {
-              ComplementedProductName = RiderConstants.ProductTechnicalName
-            }
-          }
-        )
-      };
-    }
+    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc) =>
+      RiderProductComponents.CreateIfOnSources(allassSrc, DebuggerSubplatformName);
   }
 
 
@@ -77,61 +39,25 @@ public class FSharpInRiderProduct
   {
     public static readonly SubplatformName FantomasSubplatformName = new((RelativePath)"Plugins" / "resharper-fsharp" / "ReSharper.FSharp" / "src" / "FSharp.Fantomas.Host");
 
-    public static readonly RelativePath FantomasFolder = DotFilesFolder / "fantomas";
+    public static readonly RelativePath FantomasFolder = PluginFolder / FSharpPlugin.FantomasFolderName;
 
     public const string ProductTechnicalName = "FSharp.Fantomas";
 
     [BuildStep]
-    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc)
-    {
-      if (!allassSrc.Has(FantomasSubplatformName))
-        return Array.Empty<SubplatformComponentForPackagingFast>();
-
-      return new[]
-      {
-        new SubplatformComponentForPackagingFast
-        (
-          FantomasSubplatformName,
-          new JetPackageMetadata
-          {
-            Spec = new JetSubplatformSpec
-            {
-              ComplementedProductName = RiderConstants.ProductTechnicalName
-            }
-          }
-        )
-      };
-    }
+    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc) =>
+      RiderProductComponents.CreateIfOnSources(allassSrc, FantomasSubplatformName);
   }
 
   public class TypeProviders
   {
     public static readonly SubplatformName TypeProvidersSubplatformName = new((RelativePath)"Plugins" / "resharper-fsharp" / "ReSharper.FSharp" / "src" / "FSharp.TypeProviders.Host");
 
-    public static readonly RelativePath TypeProvidersFolder = DotFilesFolder / "typeProviders";
+    public static readonly RelativePath TypeProvidersFolder = PluginFolder / FSharpPlugin.TypeProvidersFolderName;
 
     public const string ProductTechnicalName = "FSharp.TypeProviders";
 
     [BuildStep]
-    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc)
-    {
-      if (!allassSrc.Has(TypeProvidersSubplatformName))
-        return Array.Empty<SubplatformComponentForPackagingFast>();
-
-      return new[]
-      {
-        new SubplatformComponentForPackagingFast
-        (
-          TypeProvidersSubplatformName,
-          new JetPackageMetadata
-          {
-            Spec = new JetSubplatformSpec
-            {
-              ComplementedProductName = RiderConstants.ProductTechnicalName
-            }
-          }
-        )
-      };
-    }
+    public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc) =>
+      RiderProductComponents.CreateIfOnSources(allassSrc, TypeProvidersSubplatformName);
   }
 }

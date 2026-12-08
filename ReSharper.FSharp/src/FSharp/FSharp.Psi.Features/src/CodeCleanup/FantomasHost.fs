@@ -12,11 +12,13 @@ open JetBrains.DocumentModel
 open JetBrains.Lifetimes
 open JetBrains.ProjectModel
 open JetBrains.Rd.Tasks
+open JetBrains.ReSharper.Plugins.FSharp
 open JetBrains.ReSharper.Plugins.FSharp.Fantomas.Client
 open JetBrains.ReSharper.Plugins.FSharp.Fantomas.Protocol
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Features.CodeCleanup.FSharpEditorConfig
 open JetBrains.ReSharper.Plugins.FSharp.Util
 open JetBrains.ReSharper.Psi.EditorConfig
+open JetBrains.Rider.Backend.Env
 open JetBrains.Util
 
 module internal Reflection =
@@ -30,7 +32,7 @@ module internal Reflection =
 [<SolutionComponent(Instantiation.DemandAnyThreadUnsafe)>]
 type FantomasHost(solution: ISolution, fantomasDetector: FantomasDetector, notifications: FantomasNotificationsManager,
                   schema: SettingsSchema, processStartInfoPatcher: ISolutionProcessStartInfoPatcher, logger: ILogger,
-                  locks: IShellLocks) =
+                  locks: IShellLocks, riderPluginManager: RiderPluginManager) =
     let solutionLifetime = solution.GetSolutionLifetimes().UntilSolutionCloseLifetime
     let mutable connection: FantomasConnection = null
     let mutable formatConfigFields: string[] = [||]
@@ -49,9 +51,10 @@ type FantomasHost(solution: ISolution, fantomasDetector: FantomasDetector, notif
         fantomasDetector.TryRun(fun (path, version) ->
             if isConnectionAlive () then () else
             formatterHostLifetime <- Lifetime.Define(solutionLifetime)
+            let hostDirectory = riderPluginManager.GetDirectory(FSharpPlugin.Id, FSharpPlugin.FantomasFolderName)
             let fantomasProcess =
                 FantomasProcess(formatterHostLifetime.Lifetime, logger, locks, processStartInfoPatcher,
-                    JetProcessRuntimeRequest.CreateInternalRuntime(), version, path)
+                    JetProcessRuntimeRequest.CreateInternalRuntime(), hostDirectory, version, path)
             connection <- fantomasProcess.Run()
             formatConfigFields <- connection.Execute(fun x -> connection.ProtocolModel.GetFormatConfigFields.Sync(Unit.Instance, RpcTimeouts.Maximal))
         )

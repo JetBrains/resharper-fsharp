@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using JetBrains.Application.Processes;
 using JetBrains.Application.Threading;
 using JetBrains.Core;
@@ -17,23 +16,10 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Fantomas.Protocol
 {
   public class FantomasProcess : ProtocolExternalProcess<RdFantomasModel, FantomasConnection>
   {
+    private readonly FileSystemPath myHostDirectory;
     private readonly string myVersion;
     private readonly VirtualFileSystemPath mySpecifiedPath;
     protected override string Name => "Fantomas";
-
-    private static FileSystemPath FantomasHostDirectory
-    {
-      get
-      {
-        var assemblyDir = typeof(FantomasProcess).Assembly.GetDirectory();
-        var hostDirectoryCandidates = new[] { assemblyDir / "fantomas", assemblyDir.Parent / "fantomas" };
-
-        // In the monorepo, assemblies are located in a shared folder
-        return hostDirectoryCandidates.FirstOrDefault(directory => directory.ExistsDirectory) ?? assemblyDir;
-      }
-    }
-
-    private static readonly FileSystemPath FantomasDllsDirectory = FantomasHostDirectory;
 
     protected override RdFantomasModel CreateModel(Lifetime lifetime, IProtocol protocol) => new(lifetime, protocol);
 
@@ -45,13 +31,13 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Fantomas.Protocol
 
     protected override ProcessStartInfo GetProcessStartInfo(Lifetime lifetime, int port)
     {
-      var runtimeConfigPath = FantomasHostDirectory / FantomasProtocolConstants.CoreRuntimeConfigFilename;
+      var runtimeConfigPath = myHostDirectory / FantomasProtocolConstants.CoreRuntimeConfigFilename;
       var launchPath =
         // because the internal SDK produces .exe instead of .dll
-        FantomasHostDirectory / (FantomasProtocolConstants.PROCESS_FILENAME_WITHOUT_EXTENSION + ".exe")
+        myHostDirectory / (FantomasProtocolConstants.PROCESS_FILENAME_WITHOUT_EXTENSION + ".exe")
           is { ExistsFile: true } exeFile
             ? exeFile
-            : FantomasHostDirectory / (FantomasProtocolConstants.PROCESS_FILENAME_WITHOUT_EXTENSION + ".dll");
+            : myHostDirectory / (FantomasProtocolConstants.PROCESS_FILENAME_WITHOUT_EXTENSION + ".dll");
       var dotnetArgs = $"--runtimeconfig \"{runtimeConfigPath}\"";
 
       Assertion.Assert(launchPath.ExistsFile, $"can't find '{launchPath}'");
@@ -79,7 +65,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Fantomas.Protocol
         },
         {
           "FSHARP_FANTOMAS_ASSEMBLIES_PATH",
-          mySpecifiedPath?.FullPath ?? FantomasDllsDirectory.FullPath
+          mySpecifiedPath?.FullPath ?? myHostDirectory.FullPath
         },
         {
           "FSHARP_FANTOMAS_VERSION", myVersion
@@ -94,10 +80,11 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Fantomas.Protocol
     }
 
     public FantomasProcess(Lifetime lifetime, ILogger logger, IShellLocks locks,
-      IProcessStartInfoPatcher processInfoPatcher, JetProcessRuntimeRequest request, string version,
-      VirtualFileSystemPath specifiedPath = null)
+      IProcessStartInfoPatcher processInfoPatcher, JetProcessRuntimeRequest request, FileSystemPath hostDirectory,
+      string version, VirtualFileSystemPath specifiedPath = null)
       : base(lifetime, logger, locks, processInfoPatcher, request, InteractionContext.SolutionContext)
     {
+      myHostDirectory = hostDirectory;
       myVersion = version;
       mySpecifiedPath = specifiedPath;
     }

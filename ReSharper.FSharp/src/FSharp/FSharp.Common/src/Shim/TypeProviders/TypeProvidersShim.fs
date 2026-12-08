@@ -14,12 +14,14 @@ open JetBrains.Diagnostics
 open JetBrains.Lifetimes
 open JetBrains.ProjectModel
 open JetBrains.ProjectModel.Build
+open JetBrains.ReSharper.Plugins.FSharp
 open JetBrains.ReSharper.Plugins.FSharp.Checker
 open JetBrains.ReSharper.Plugins.FSharp.ProjectModel.Scripts
 open JetBrains.ReSharper.Plugins.FSharp.Settings
 open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
 open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Exceptions
 open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Models
+open JetBrains.Rider.Backend.Env
 
 type ITypeProvidersShim =
     inherit IExtensionTypingProvider
@@ -37,7 +39,8 @@ type TypeProvidersShim(solution: ISolution, toolset: ISolutionToolset,
                        scriptPsiModulesProvider: FSharpScriptPsiModulesProvider,
                        outputAssemblies: OutputAssemblies,
                        typeProvidersProcessFactory: TypeProvidersExternalProcessFactory,
-                       productConfigurations: RunsProducts.ProductConfigurations) as this =
+                       productConfigurations: RunsProducts.ProductConfigurations,
+                       riderPluginManager: RiderPluginManager) as this =
 
     let lifetime = solution.GetSolutionLifetimes().UntilSolutionCloseLifetime
     let defaultShim = ExtensionTyping.Provider
@@ -70,10 +73,12 @@ type TypeProvidersShim(solution: ISolution, toolset: ISolutionToolset,
                 let clientLifetimeDef = Lifetime.Define(lifetime)
                 let isInternalMode = productConfigurations.IsInternalMode()
                 let logPrefix = scope.ToString()
+                let hostDirectory = riderPluginManager.GetDirectory(FSharpPlugin.Id, FSharpPlugin.TypeProvidersFolderName)
 
                 let externalProcess =
                     typeProvidersProcessFactory.Create(
                         clientLifetimeDef.Lifetime,
+                        hostDirectory,
                         Option.toObj resolutionEnv.OutputFile,
                         isInternalMode, logPrefix)
 

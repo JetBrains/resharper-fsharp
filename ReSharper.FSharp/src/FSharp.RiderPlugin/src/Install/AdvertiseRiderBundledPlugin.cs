@@ -1,5 +1,6 @@
 using JetBrains.Build;
 using JetBrains.ReSharper.Plugins.FSharp.RiderPlugin.BuildScript;
+using JetBrains.Rider.Backend.BuildScript;
 using JetBrains.Rider.Backend.Install;
 
 namespace JetBrains.ReSharper.Plugins.FSharp.RiderPlugin.Install;
@@ -14,7 +15,7 @@ public static class AdvertiseRiderBundledPlugin
       new RiderBundledProductArtifact(
         FSharpInRiderProduct.ProductTechnicalName,
         FSharpInRiderProduct.ThisSubplatformName,
-        FSharpInRiderProduct.DotFilesFolder,
+        RiderLocations.DotFilesFolder,
         allowCommonPluginFiles: false),
       new RiderBundledProductArtifact(
         FSharpInRiderProduct.Debugger.ProductTechnicalName,
