@@ -1,0 +1,7 @@
+﻿module Module
+
+type A() =
+    let mutable x = 1
+
+    abstract P: int with get, set
+    default this.{caret}P with get () = x and set (value: int) = x <- value

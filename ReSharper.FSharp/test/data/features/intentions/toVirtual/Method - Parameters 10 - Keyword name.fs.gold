@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M: ``type``: int -> int
+    default this.{caret}M(``type``: int) = ``type``

@@ -1,0 +1,9 @@
+﻿module Module
+
+type A =
+    new: unit -> A
+
+    /// Doc
+    abstract P: int with get, set
+
+    default {caret}P: int with get, set

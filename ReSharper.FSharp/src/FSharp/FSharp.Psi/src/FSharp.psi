@@ -1045,7 +1045,11 @@ fSharpTypeDeclaration options { stubBase="FSharpTypeElementDeclarationBase"; } e
   primaryConstructorDeclaration<PRIMARY_CTOR_DECL, PrimaryConstructorDeclaration>?
   EQUALS<FSHARP_EQUALS, EqualsToken>
   typeRepresentation<TYPE_REPR, TypeRepresentation>?
-  typeBodyMemberDeclaration<MEMBER_DECL, TypeMembers>*;
+  typeBodyMemberDeclaration<MEMBER_DECL, TypeMembers>*
+  (
+    WITH<WITH, WithKeyword>
+    typeBodyMemberDeclaration<MEMBER_DECL, TypeMembers>*
+  )?;
 
 interface typeRepresentation:
   simpleTypeRepresentation |
@@ -1492,6 +1496,7 @@ autoPropertyDeclaration options { stubBase="FSharpProperTypeMemberDeclarationBas
   STATIC<STATIC, StaticKeyword>?
   memberKeyword{MEMBER, MemberKeyword}
   VAL<VAL, ValKeyword>
+  accessModifier{ACCESS_MODIFIER, AccessModifier}?
   IDENTIFIER<IDENTIFIER, Identifier>
   (
     COLON<FSHARP_COLON, Colon>

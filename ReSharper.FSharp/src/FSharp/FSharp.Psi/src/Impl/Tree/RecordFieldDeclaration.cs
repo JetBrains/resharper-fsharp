@@ -58,13 +58,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
       if (mutableKeyword == firstMeaningfulToken && Identifier is { PrevSibling: { } identifierPrevSibling })
         ModificationUtil.DeleteChildRange(mutableKeyword, identifierPrevSibling);
       else
-      {
-        if (mutableKeyword.NextSibling is { } mutableNextSibling &&
-            mutableNextSibling.GetTokenType() == FSharpTokenType.WHITESPACE)
-          ModificationUtil.DeleteChild(mutableNextSibling);
-
-        ModificationUtil.DeleteChild(mutableKeyword);
-      }
+        mutableKeyword.DeleteWithSpaceAfter();
     }
 
     public int Index =>

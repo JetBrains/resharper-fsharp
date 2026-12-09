@@ -1,0 +1,7 @@
+﻿module Module
+
+type A =
+    new: unit -> A
+
+    abstract Item: i: int -> string with get
+    default Item: i: int -> string with get

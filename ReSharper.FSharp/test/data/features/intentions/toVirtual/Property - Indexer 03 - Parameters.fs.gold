@@ -1,0 +1,5 @@
+﻿module Module
+
+type A<'a>() =
+    abstract P: i: int * j: 'a -> int * 'a with get
+    default this.{caret}P with get (i: int, j: 'a) = i, j

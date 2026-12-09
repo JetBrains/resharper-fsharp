@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract E: IEvent<int>
+    default this.{caret}E = Event<int>().Publish

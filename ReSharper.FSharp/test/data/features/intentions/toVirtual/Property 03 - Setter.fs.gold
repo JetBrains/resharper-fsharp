@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract P: int with set
+    default this.{caret}P with set (value: int) = ()

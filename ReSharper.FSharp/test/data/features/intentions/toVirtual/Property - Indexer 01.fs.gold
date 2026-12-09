@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract Item: i: int -> string with get
+    default this.{caret}Item with get (i: int) = ""

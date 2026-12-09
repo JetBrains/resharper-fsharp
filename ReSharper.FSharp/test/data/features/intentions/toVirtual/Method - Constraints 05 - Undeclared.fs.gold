@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M<'T when 'T: comparison> : x: 'T -> bool
+    default this.{caret}M<'T when 'T: equality>(x: 'T) = x < x

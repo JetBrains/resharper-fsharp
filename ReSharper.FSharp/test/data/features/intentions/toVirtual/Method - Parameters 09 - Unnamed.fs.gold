@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M: (int * int) * c: int -> int
+    default this.{caret}M((a: int, b: int), c: int) = a + b + c

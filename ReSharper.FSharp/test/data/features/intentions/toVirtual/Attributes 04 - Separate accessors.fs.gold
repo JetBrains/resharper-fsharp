@@ -1,0 +1,9 @@
+﻿module Module
+
+type A() =
+    [<System.Obsolete>]
+    abstract P: int with get, set
+
+    default this.{caret}P = 1
+    [<System.Obsolete>]
+    default this.P with set (value: int) = ()

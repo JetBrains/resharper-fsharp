@@ -69,18 +69,22 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.DeclaredElement
     public int Index { get; } = index;
     public TypeParameterVariance Variance => TypeParameterVariance.INVARIANT;
 
-    [CanBeNull]
-    private FSharpGenericParameter GetFcsParameter()
-    {
-      if (!(Method is IFSharpTypeMember {ContainingType: { } typeElement, Symbol: FSharpMemberOrFunctionOrValue mfv})) 
-        return null;
+    [NotNull]
+    private static IEnumerable<FSharpGenericParameter> GetFcsParameters([NotNull] IFSharpMember method) =>
+      method.GetFcsTypeParameters().Where(fcsParameter => !fcsParameter.IsMeasure);
 
-      var index = Index + typeElement.TypeParametersCount;
-      var mfvTypeParameters = mfv.GenericParameters;
-      return mfvTypeParameters.Count > index
-        ? mfvTypeParameters[index]
+    [NotNull]
+    public static IList<ITypeParameter> CreateTypeParameters([NotNull] IFSharpFunction method) =>
+      GetFcsParameters(method)
+        .Select(ITypeParameter (fcsParameter, index) =>
+          new FSharpTypeParameterOfMethod(method, fcsParameter.Name, index))
+        .ToList();
+
+    [CanBeNull]
+    private FSharpGenericParameter GetFcsParameter() =>
+      Method is IFSharpMember fsMember
+        ? GetFcsParameters(fsMember).ElementAtOrDefault(Index)
         : null;
-    }
 
     private IEnumerable<FSharpGenericParameterConstraint> FcsConstraints =>
         GetFcsParameter()?.Constraints ?? EmptyList<FSharpGenericParameterConstraint>.Instance;

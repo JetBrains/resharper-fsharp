@@ -623,6 +623,13 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl
       ModificationUtil.AddChildBefore(anchor, tokenType.CreateLeafElement());
     }
 
+    public static void DeleteWithSpaceAfter([NotNull] this ITokenNode token)
+    {
+      var nextSibling = token.NextSibling;
+      var lastNode = nextSibling?.GetTokenType() == FSharpTokenType.WHITESPACE ? nextSibling : token;
+      ModificationUtil.DeleteChildRange(token, lastNode);
+    }
+
     [CanBeNull]
     public static IDeclaredElement GetModuleToUpdateName([NotNull] this IFSharpSourceTypeElement fsTypeElement,
       [CanBeNull] string newName)
@@ -675,6 +682,31 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl
           compiledElement.GetCompilationMappingFlag() == SourceConstructFlags.RecordType,
         _ => false
       };
+
+    public static bool IsFSharpSimpleType([NotNull] this ITypeElement typeElement) =>
+      typeElement.IsFSharpRecord() || typeElement.IsFSharpUnion() || typeElement.IsFSharpException();
+
+    [NotNull]
+    public static IEnumerable<FSharpGenericParameter> GetFcsTypeParameters([NotNull] this IFSharpMember fsMember)
+    {
+      var mfv = fsMember.Mfv;
+      if (mfv == null)
+        return EmptyList<FSharpGenericParameter>.Instance;
+
+      var hasUsageSymbol = fsMember.ContainingType is FSharpObjectExpressionClass;
+      var listsDeclaringTypeParameters = mfv.IsMember && !hasUsageSymbol;
+
+      var declaringTypeParametersCount = listsDeclaringTypeParameters
+        ? mfv.DeclaringEntity?.Value.GenericParameters.Count ?? 0
+        : 0;
+
+      return mfv.GenericParameters.Skip(declaringTypeParametersCount);
+    }
+
+    public static bool HasAccessor([NotNull] this IFSharpProperty property, AccessorKind kind) =>
+      property.Accessors.Any(accessor =>
+        accessor is IAccessor propertyAccessor && propertyAccessor.Kind == kind ||
+        accessor is IFSharpIndexedAccessor indexedAccessor && indexedAccessor.Kind == kind);
 
     public static IList<string> GetRecordFieldNames([NotNull] this ITypeElement typeElement)
     {

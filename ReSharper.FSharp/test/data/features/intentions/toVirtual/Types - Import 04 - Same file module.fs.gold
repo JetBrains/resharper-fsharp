@@ -1,0 +1,10 @@
+﻿module Module
+
+module Inner =
+    type T() = class end
+
+open Inner
+
+type A() =
+    abstract M: unit -> T
+    default this.{caret}M() = Inner.T()

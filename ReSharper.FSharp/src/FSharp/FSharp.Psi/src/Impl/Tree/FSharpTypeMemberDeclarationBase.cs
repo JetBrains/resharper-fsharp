@@ -54,7 +54,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
     {
     }
 
-    public void SetVirtual(bool value)
+    public virtual void SetVirtual(bool value)
     {
     }
 
@@ -101,7 +101,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
     public bool HasAccessRights => false;
     public virtual bool IsExplicitImplementation => false;
 
-    public void SetAccessRights(AccessRights rights)
+    public virtual void SetAccessRights(AccessRights rights)
     {
     }
   }

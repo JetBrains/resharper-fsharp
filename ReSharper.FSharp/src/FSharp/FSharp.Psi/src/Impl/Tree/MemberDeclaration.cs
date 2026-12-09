@@ -54,6 +54,9 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
     public void SetParameterFcsType(FSharpParameterIndex index, FSharpType fcsType) =>
       ParameterPatterns.SetParameterFcsType(this, index, fcsType);
 
+    public override void SetVirtual(bool value) =>
+      OverridableMemberDeclarationUtil.SetVirtual(this, value);
+
     public override void SetOverride(bool value)
     {
       if (value == IsOverride)
@@ -77,6 +80,10 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
     }
 
     public override AccessRights GetAccessRights() => FSharpModifiersUtil.GetAccessRights(AccessModifier);
+
+    public override void SetAccessRights(AccessRights rights) =>
+      FSharpModifiersUtil.SetAccessRights(AccessModifier, rights);
+
     public ITreeNode Initializer => ChameleonExpression.Expression;
 
     public IList<IList<IFSharpParameterDeclaration>> GetParameterDeclarations() =>

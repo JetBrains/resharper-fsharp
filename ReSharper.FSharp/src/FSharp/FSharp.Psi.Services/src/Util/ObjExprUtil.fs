@@ -45,7 +45,7 @@ module NewObjPostfixTemplate =
 
     let isApplicableType (typeElement: ITypeElement) =
         (typeElement :? IClass || typeElement :? IInterface) &&
-        not (typeElement.IsFSharpRecord() || typeElement.IsFSharpUnion())
+        not (typeElement.IsFSharpSimpleType())
 
     let isApplicableExpr (expr: IFSharpExpression) =
         let reference = getReference expr

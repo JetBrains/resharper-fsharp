@@ -59,6 +59,7 @@
     <Compile Include="src\Intentions\ImplementMemberInInheritorsTest.fs" />
     <Compile Include="src\Intentions\NegateConditionTest.fs" />
     <Compile Include="src\Intentions\ToMutableTest.fs" />
+    <Compile Include="src\Intentions\ToVirtualTest.fs" />
     <Compile Include="src\Intentions\SpecifyTypesTest.fs" />
     <Compile Include="src\Intentions\ToLiteralTest.fs" />
     <Compile Include="src\Intentions\LetToUseTest.fs" />

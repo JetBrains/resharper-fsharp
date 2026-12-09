@@ -993,14 +993,13 @@ type FSharpTreeBuilderBase(lexer: ILexer, document: IDocument, warnDirectives: W
         | SynMemberSig.Member(SynValSig(attrs, _, _, synType, arity, _, _, XmlDoc xmlDoc, accessibility, _, _, _), flags, range, memberTrivia) ->
             let mark = x.MarkAndProcessIntro(attrs, xmlDoc, null, range)
             x.ProcessReturnTypeInfo(arity, synType)
+            x.ProcessImplicitAccessors(memberTrivia.GetSetKeywords, accessibility)
             let elementType =
-                if flags.IsDispatchSlot then
-                    x.ProcessImplicitAccessors(memberTrivia.GetSetKeywords, accessibility)
-                    ElementType.ABSTRACT_MEMBER_DECLARATION
-                else
-                    match flags.MemberKind with
-                    | SynMemberKind.Constructor -> ElementType.CONSTRUCTOR_SIGNATURE
-                    | _ -> ElementType.MEMBER_SIGNATURE
+                if flags.IsDispatchSlot then ElementType.ABSTRACT_MEMBER_DECLARATION else
+
+                match flags.MemberKind with
+                | SynMemberKind.Constructor -> ElementType.CONSTRUCTOR_SIGNATURE
+                | _ -> ElementType.MEMBER_SIGNATURE
             x.Done(range, mark, elementType)
 
         | SynMemberSig.ValField(SynField(attrs, _, id, synType, _, XmlDoc xmlDoc, _, _, _), range) ->

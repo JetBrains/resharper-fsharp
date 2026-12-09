@@ -36,6 +36,23 @@ let isEnumMember (field: FSharpField) =
 let isObsolete (symbol: FSharpSymbol) =
     isNotNull symbol && symbol.ObsoleteDiagnosticInfo.IsSome
 
+let getParameterType (param: FSharpParameter) =
+    if param.IsOptionalArg then param.Type.GenericArguments[0] else param.Type
+
+let rec getTypeParameters (fcsType: FSharpType) : FSharpGenericParameter list =
+    if fcsType.IsGenericParameter then [ fcsType.GenericParameter ] else
+
+    // todo: a measure without a type definition, e.g. `m ^ 2`, doesn't provide its arguments
+    if fcsType.IsMeasureType && not fcsType.HasTypeDefinition then [] else
+
+    fcsType.GenericArguments |> Seq.collect getTypeParameters |> Seq.toList
+
+let getNonEmptyParameterGroups (mfv: FSharpMemberOrFunctionOrValue) =
+    mfv.CurriedParameterGroups
+    |> Seq.map Seq.toList
+    |> Seq.filter (not << List.isEmpty)
+    |> Seq.toList
+
 let formatMfv addParameterNames (displayContext: FSharpDisplayContext) (mfv: FSharpMemberOrFunctionOrValue) =
     let append (stringBuilder: StringBuilder) (s: string) =
         stringBuilder.Append(s) |> ignore
@@ -65,7 +82,7 @@ let formatMfv addParameterNames (displayContext: FSharpDisplayContext) (mfv: FSh
                     | Some name ->
                         let prefix = if param.IsOptionalArg then "?" else ""
                         append builder (prefix + $"{name}: ")
-                        if param.IsOptionalArg then param.Type.GenericArguments[0] else param.Type
+                        getParameterType param
                     | _ -> param.Type
                 else param.Type
 
@@ -84,6 +101,54 @@ let formatMfv addParameterNames (displayContext: FSharpDisplayContext) (mfv: FSh
 
     append builder returnTypeStr
     builder.ToString()
+
+let getConstraintTypes (typeConstraint: FSharpGenericParameterConstraint) =
+    if typeConstraint.IsCoercesToConstraint then [ typeConstraint.CoercesToTarget ]
+    elif typeConstraint.IsEnumConstraint then [ typeConstraint.EnumConstraintTarget ]
+    elif typeConstraint.IsDelegateConstraint then
+        let delegateData = typeConstraint.DelegateConstraintData
+        [ delegateData.DelegateTupledArgumentType; delegateData.DelegateReturnType ]
+    else []
+
+let getTypeParameterConstraintTypes (typeParameters: FSharpGenericParameter list) =
+    typeParameters
+    |> Seq.collect _.Constraints
+    |> Seq.collect getConstraintTypes
+    |> Seq.toList
+
+let tryGetConstraintText (displayContext: FSharpDisplayContext) (typeParameter: FSharpGenericParameter)
+        (typeConstraint: FSharpGenericParameterConstraint) =
+    let name = $"'{typeParameter.Name}"
+    let typeTexts = getConstraintTypes typeConstraint |> List.map _.Format(displayContext)
+
+    if typeConstraint.IsCoercesToConstraint then Some $"{name} :> {typeTexts[0]}"
+    elif typeConstraint.IsEnumConstraint then Some $"{name}: enum<{typeTexts[0]}>"
+    elif typeConstraint.IsDelegateConstraint then Some $"{name}: delegate<{typeTexts[0]}, {typeTexts[1]}>"
+    elif typeConstraint.IsEqualityConstraint then Some $"{name}: equality"
+    elif typeConstraint.IsComparisonConstraint then Some $"{name}: comparison"
+    elif typeConstraint.IsSupportsNullConstraint then Some $"{name}: null"
+    elif typeConstraint.IsNotSupportsNullConstraint then Some $"{name}: not null"
+    elif typeConstraint.IsNonNullableValueTypeConstraint then Some $"{name}: struct"
+    elif typeConstraint.IsReferenceTypeConstraint then Some $"{name}: not struct"
+    elif typeConstraint.IsUnmanagedConstraint then Some $"{name}: unmanaged"
+    elif typeConstraint.IsRequiresDefaultConstructorConstraint then Some $"{name}: (new: unit -> {name})"
+    else None
+
+let tryGetConstraintTexts (displayContext: FSharpDisplayContext) (typeParameters: FSharpGenericParameter list) =
+    typeParameters
+    |> List.collect (fun typeParameter ->
+        typeParameter.Constraints
+        |> Seq.map (tryGetConstraintText displayContext typeParameter)
+        |> Seq.toList)
+
+let getTypeParameterText (typeParameter: FSharpGenericParameter) =
+    let measureAttribute = if typeParameter.IsMeasure then "[<Measure>] " else ""
+    $"{measureAttribute}'{typeParameter.Name}"
+
+let getTypeParameterListText (typeParameters: FSharpGenericParameter list) (constraints: string list) =
+    let typeParametersText = typeParameters |> List.map getTypeParameterText |> String.concat ", "
+    let constraintsClause = if constraints.IsEmpty then "" else " when " + String.concat " and " constraints
+    $"<{typeParametersText}{constraintsClause}>"
 
 [<CompiledName("GetReturnType")>]
 let getReturnType (symbol: FSharpSymbol) =

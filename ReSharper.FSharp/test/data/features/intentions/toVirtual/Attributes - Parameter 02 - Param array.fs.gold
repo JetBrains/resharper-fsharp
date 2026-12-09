@@ -1,0 +1,7 @@
+﻿module Module
+
+open System
+
+type A() =
+    abstract M: [<ParamArray>] xs: int array -> int
+    default this.{caret}M([<ParamArray>] xs: int[]) = xs.Length

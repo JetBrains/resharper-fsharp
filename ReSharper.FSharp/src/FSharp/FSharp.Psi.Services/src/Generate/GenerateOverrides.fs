@@ -161,8 +161,8 @@ let generateMember (context: ITreeNode) (mayHaveBaseCalls: bool) (element: FShar
 
     if element.Mfv.IsCliEvent() then
         let attribute = context.CreateElementFactory().CreateAttribute("CLIEvent")
-        FSharpAttributesUtil.addOuterAttributeList memberDeclaration
-        FSharpAttributesUtil.addAttribute memberDeclaration.AttributeLists[0] attribute |> ignore
+        let attributeList = FSharpAttributesUtil.getDeclarationAttributeList memberDeclaration
+        FSharpAttributesUtil.addAttribute attributeList attribute |> ignore
 
     let types =
         if not element.AddTypes then None else

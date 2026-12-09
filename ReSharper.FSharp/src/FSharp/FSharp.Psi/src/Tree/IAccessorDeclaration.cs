@@ -3,7 +3,7 @@ using JetBrains.ReSharper.Psi.Tree;
 
 namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Tree
 {
-  public partial interface IAccessorDeclaration : ITypeMemberDeclaration, IAccessRightsOwner,
+  public partial interface IAccessorDeclaration : ITypeMemberDeclaration, IAccessRightsOwnerDeclaration,
     IParameterOwnerMemberDeclaration, INameIdentifierOwner
   {
     string AccessorName { get; }

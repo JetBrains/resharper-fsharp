@@ -1,0 +1,6 @@
+﻿module Module
+
+type A() =
+    abstract M: x: int -> int
+    default this.{caret}M(x: int) = x
+    member this.M(x: string) = x.Length

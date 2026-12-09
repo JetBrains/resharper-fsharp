@@ -1,0 +1,7 @@
+﻿module Module
+
+type ``My Type``() = class end
+
+type A() =
+    abstract M: x: ``My Type`` -> unit
+    default this.{caret}M(x: ``My Type``) = ()

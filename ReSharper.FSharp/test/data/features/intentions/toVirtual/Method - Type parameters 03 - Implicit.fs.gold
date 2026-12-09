@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M: x: 'T -> 'T
+    default this.{caret}M(x: 'T) = x

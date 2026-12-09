@@ -1,0 +1,7 @@
+﻿module Module
+
+type A =
+    new: unit -> A
+
+    abstract P: int
+    default {caret}P: int

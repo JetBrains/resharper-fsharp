@@ -13,9 +13,39 @@ open JetBrains.ReSharper.Plugins.FSharp.Psi.Services.Util.FSharpBindUtil
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Tree
 open JetBrains.ReSharper.Plugins.FSharp.Util
 open JetBrains.ReSharper.Psi.ExtensionsAPI.Tree
+open JetBrains.ReSharper.Psi.Tree
+
+let private isCompoundMeasure (fcsType: FSharpType) =
+    fcsType.IsMeasureType && fcsType.HasTypeDefinition && not fcsType.TypeDefinition.IsMeasure
+
+let rec private getMeasureTypes (fcsType: FSharpType) =
+    if isCompoundMeasure fcsType then
+        Seq.collect getMeasureTypes fcsType.GenericArguments
+    else
+        Seq.singleton fcsType
+
+let private collectMeasureTypeUsages acc (fcsType: FSharpType) (typeUsage: ITypeUsage) =
+    // todo: the measure in a power, e.g. `m ^ 2`, has no type definition
+    let measureTypes =
+        getMeasureTypes fcsType
+        |> Seq.filter _.HasTypeDefinition
+        |> Seq.toList
+
+    typeUsage.ThisAndDescendants<INamedTypeUsage>().ToEnumerable()
+    |> Seq.fold (fun acc namedTypeUsage ->
+        let name = namedTypeUsage.ReferenceName.ShortName
+
+        let isNamed (measureType: FSharpType) =
+            measureType.TypeDefinition.DisplayName = name
+
+        // A compound measure type keeps neither the shape nor the order of its type usage, e.g. of `m/s` or `m s`.
+        match List.tryFind isNamed measureTypes with
+        | Some measureType -> (namedTypeUsage, measureType) :: acc
+        | None -> acc) acc
 
 let rec private collectTypeUsages acc (fcsType: FSharpType, typeUsage: ITypeUsage) =
     if fcsType.IsGenericParameter then acc else
+    if isCompoundMeasure fcsType then collectMeasureTypeUsages acc fcsType typeUsage else
 
     let collectMany acc typeUsages =
         typeUsages

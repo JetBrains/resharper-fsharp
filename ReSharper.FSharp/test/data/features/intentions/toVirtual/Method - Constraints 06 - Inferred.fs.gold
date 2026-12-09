@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M<'a when 'a: equality> : x: 'a -> y: 'a -> bool
+    default this.{caret}M x y = x = y

@@ -11,6 +11,7 @@ type AddExtensionAttributeTest() =
 
     override x.RelativeTestDataPath = "features/quickFixes/addExtensionAttribute"
 
+    [<Test>] member x.``Exception 01``() = x.DoNamedTest()
     [<Test>] member x.``Module - Nested 01``() = x.DoNamedTest()
     [<Test>] member x.``Module - Nested 02 - Add open``() = x.DoNamedTest()
     [<Test>] member x.``Module - Top level 01``() = x.DoNamedTest()

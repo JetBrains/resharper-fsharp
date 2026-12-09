@@ -1,0 +1,7 @@
+﻿module Module
+
+open System.Collections.Generic
+
+type A() =
+    abstract M: e: Dictionary<int, string>.Enumerator -> unit
+    default this.{caret}M(e: Dictionary<int, string>.Enumerator) = ()

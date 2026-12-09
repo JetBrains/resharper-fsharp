@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M: f: (int -> string) -> string
+    default this.{caret}M(f: int -> string) = f 1

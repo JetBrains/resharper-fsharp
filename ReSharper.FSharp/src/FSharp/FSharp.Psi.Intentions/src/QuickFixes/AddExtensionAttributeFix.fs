@@ -28,20 +28,10 @@ type AddExtensionAttributeFix(warning: ExtensionMemberInNonExtensionTypeWarning)
     override x.ExecutePsiTransaction _ =
         use writeCookie = WriteLockCookie.Create(warning.Attr.IsPhysical())
 
-        let attributeList = 
-            match declaration with
-            | :? IDeclaredModuleDeclaration as moduleDecl ->
-                if moduleDecl.AttributeLists.IsEmpty then
-                    addOuterAttributeList moduleDecl
-                moduleDecl.AttributeLists[0]
+        let attributesOwner = declaration.As<IAttributesOwnerDeclaration>()
+        if isNull attributesOwner then () else
 
-            | :? IFSharpTypeOrExtensionDeclaration as t ->
-                getTypeDeclarationAttributeList t
-
-            | _ -> null
-
-        if isNull attributeList then () else
-
+        let attributeList = getDeclarationAttributeList attributesOwner
         let attribute = warning.Attr.CreateElementFactory().CreateAttribute(attributeName)
         let attribute = addAttribute attributeList attribute
         

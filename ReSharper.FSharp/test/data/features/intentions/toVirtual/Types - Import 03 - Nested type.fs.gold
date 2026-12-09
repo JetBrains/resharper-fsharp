@@ -1,0 +1,7 @@
+﻿module Module
+
+open System
+
+type A() =
+    abstract M: unit -> Environment.SpecialFolder
+    default this.{caret}M() = System.Environment.SpecialFolder.Desktop

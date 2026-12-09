@@ -1,0 +1,8 @@
+﻿module Module
+
+open System.IO
+open System.Text
+
+type A() =
+    abstract M: x: StringBuilder * f: (FileInfo -> int) -> int
+    default this.{caret}M(x: System.Text.StringBuilder, f: System.IO.FileInfo -> int) = x.Length

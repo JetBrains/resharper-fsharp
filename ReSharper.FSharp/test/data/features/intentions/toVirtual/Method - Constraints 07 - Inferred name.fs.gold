@@ -1,0 +1,7 @@
+﻿module Module
+
+open System.Collections.Generic
+
+type A<'a>() =
+    abstract M<'a0, 'b when 'a0: equality and 'b :> IEnumerable<'a0>> : x: 'a * y: 'a0 * z: 'b -> bool * 'a
+    default this.{caret}M(x: 'a, y, z: #IEnumerable<_>) = Seq.head z = y, x

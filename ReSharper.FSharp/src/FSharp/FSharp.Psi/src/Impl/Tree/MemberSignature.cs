@@ -35,6 +35,14 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
     public override bool IsVirtual => MemberKeyword?.GetTokenType() == FSharpTokenType.DEFAULT;
     public override bool IsOverride => this.IsOverride();
 
+    public override void SetVirtual(bool value) =>
+      OverridableMemberDeclarationUtil.SetVirtual(this, value);
+
+    public override AccessRights GetAccessRights() => FSharpModifiersUtil.GetAccessRights(AccessModifier);
+
+    public override void SetAccessRights(AccessRights rights) =>
+      FSharpModifiersUtil.SetAccessRights(AccessModifier, rights);
+
     public IFSharpParameterDeclaration GetParameterDeclaration(FSharpParameterIndex index) =>
       TypeUsage.GetParameterDeclaration(index);
 

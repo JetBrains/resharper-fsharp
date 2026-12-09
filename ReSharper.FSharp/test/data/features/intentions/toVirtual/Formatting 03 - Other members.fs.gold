@@ -1,0 +1,8 @@
+﻿module Module
+
+type A() =
+    member this.M1() = 1
+
+    abstract M2: unit -> int
+    default this.{caret}M2() = 2
+    member this.M3() = 3

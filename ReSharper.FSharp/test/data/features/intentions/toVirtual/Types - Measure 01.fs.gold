@@ -1,0 +1,8 @@
+﻿module Module
+
+[<Measure>] type m
+[<Measure>] type s
+
+type A() =
+    abstract M: x: float<m/s> -> float<m/s>
+    default this.{caret}M(x: float<m/s>) = x

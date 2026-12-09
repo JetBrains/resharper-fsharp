@@ -63,6 +63,9 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
 
     public override AccessRights GetAccessRights() => FSharpModifiersUtil.GetAccessRights(AccessModifier);
 
+    public override void SetAccessRights(AccessRights rights) =>
+      FSharpModifiersUtil.SetAccessRights(AccessModifier, rights);
+
     public AccessorKind Kind =>
       AccessorName switch
       {
@@ -72,8 +75,9 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
       };
 
     public bool IsIndexerLike =>
-      Kind == AccessorKind.GETTER && !(ParameterPatternsEnumerable.SingleItem.IgnoreInnerParens() is IUnitPat) ||
-      Kind == AccessorKind.SETTER && ParameterPatternsEnumerable.Count() > 1;
+      !IsImplicit &&
+      (Kind == AccessorKind.GETTER && !(ParameterPatternsEnumerable.SingleItem.IgnoreInnerParens() is IUnitPat) ||
+       Kind == AccessorKind.SETTER && ParameterPatternsEnumerable.Count() > 1);
 
     public bool IsImplicit => 
       ParametersDeclarationsEnumerable.IsEmpty() && EqualsToken == null;

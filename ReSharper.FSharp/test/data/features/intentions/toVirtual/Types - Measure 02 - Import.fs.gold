@@ -1,0 +1,11 @@
+﻿module Module
+
+module Units =
+    [<Measure>] type m
+    [<Measure>] type s
+
+open Units
+
+type A() =
+    abstract M: x: float<m/s> -> float<m/s>
+    default this.{caret}M(x: float<Units.m/Units.s>) = x

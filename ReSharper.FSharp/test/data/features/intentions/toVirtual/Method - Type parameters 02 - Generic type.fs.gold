@@ -1,0 +1,5 @@
+﻿module Module
+
+type A<'T>() =
+    abstract M: x: 'T -> 'T list
+    default this.{caret}M(x: 'T) = [x]

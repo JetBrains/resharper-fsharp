@@ -1167,9 +1167,9 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.CodeFormatter
         .Group(LineBreaksRuleGroup)
         .Name("NewLineAfterPrecedingAttrList")
         .Where(
-          Parent().In(ElementBitsets.MODULE_DECLARATION_BIT_SET.Union(ElementBitsets.F_SHARP_TYPE_OR_EXTENSION_DECLARATION_BIT_SET).Union(ElementBitsets.TYPE_BODY_MEMBER_DECLARATION_BIT_SET)),
+          Parent().In(ElementBitsets.MODULE_DECLARATION_BIT_SET.Union(ElementBitsets.F_SHARP_TYPE_OR_EXTENSION_DECLARATION_BIT_SET).Union(ElementBitsets.TYPE_BODY_MEMBER_DECLARATION_BIT_SET).Union(ElementType.EXCEPTION_DECLARATION)),
           Left().In(ElementType.ATTRIBUTE_LIST),
-          Right().In(ElementType.ATTRIBUTE_LIST, FSharpTokenType.MODULE, FSharpTokenType.TYPE, FSharpTokenType.AND, FSharpTokenType.OVERRIDE, FSharpTokenType.MEMBER))
+          Right().In(ElementType.ATTRIBUTE_LIST, FSharpTokenType.MODULE, FSharpTokenType.TYPE, FSharpTokenType.AND, FSharpTokenType.EXCEPTION, FSharpTokenType.OVERRIDE, FSharpTokenType.MEMBER, FSharpTokenType.ABSTRACT))
         .Return(IntervalFormatType.NewLine)
         .Build();
 
@@ -1244,7 +1244,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.CodeFormatter
       {
         return nodeType == ElementType.LET_BINDINGS_DECLARATION && nextNodeType == ElementType.EXPRESSION_STATEMENT ||
                nodeType == ElementType.EXPRESSION_STATEMENT&& nextNodeType == ElementType.LET_BINDINGS_DECLARATION ||
-               nodeType == ElementType.ABSTRACT_MEMBER_DECLARATION && nextNodeType == ElementType.MEMBER_DECLARATION;
+               nodeType == ElementType.ABSTRACT_MEMBER_DECLARATION && ElementBitsets.OVERRIDABLE_MEMBER_DECLARATION_BIT_SET[nextNodeType];
       }
 
       Describe<BlankLinesAroundNodeRule>()

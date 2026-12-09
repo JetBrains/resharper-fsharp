@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M: t: struct (int * int) -> int
+    default this.{caret}M(t: struct (int * int)) = 1

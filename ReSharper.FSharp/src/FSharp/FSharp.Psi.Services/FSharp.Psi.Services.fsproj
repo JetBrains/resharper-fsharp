@@ -45,6 +45,8 @@
     <Compile Include="src\Util\FSharpBindUtil.fs" />
     <Compile Include="src\Util\TypeAnnotationUtil.fs" />
     <Compile Include="src\Util\FSharpTypeUsageUtil.fs" />
+    <Compile Include="src\Util\VirtualMemberUtil.fs" />
+    <Compile Include="src\Util\FSharpModificationUtil.fs" />
     <Compile Include="src\Util\LetDisposableAnalyzer.fs" />
     <Compile Include="src\Util\UnusedOpensUtil.fs" />
     <Compile Include="src\Util\FSharpModulesUtil.fs" />

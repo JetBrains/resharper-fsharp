@@ -1,0 +1,6 @@
+﻿namespace global
+
+/// Doc
+[<AbstractClass>]
+type {caret}A() =
+    abstract P: int

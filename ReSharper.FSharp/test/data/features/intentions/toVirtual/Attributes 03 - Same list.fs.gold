@@ -1,0 +1,8 @@
+﻿module Module
+
+type A() =
+    [<System.Obsolete; System.Diagnostics.DebuggerStepThrough>]
+    abstract M: unit -> int
+
+    [<System.Obsolete; System.Diagnostics.DebuggerStepThrough>]
+    default this.{caret}M() = 1

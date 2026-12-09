@@ -72,7 +72,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
       FSharpType fcsType)
     {
       if (decl.GetFieldDecl(index) is { } fieldDecl)
-        decl.GetFSharpTypeAnnotationUtil().SetTypeOwnerFcsType(fieldDecl, fcsType);
+        decl.GetFSharpModificationUtil().SetTypeOwnerFcsType(fieldDecl, fcsType);
     }
   }
 }

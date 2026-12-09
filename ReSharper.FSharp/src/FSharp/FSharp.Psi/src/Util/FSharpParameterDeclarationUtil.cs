@@ -107,7 +107,7 @@ public static class FSharpParameterDeclarationUtil
       return;
 
     var typeUsageOwnerNode = typeUsage.GetParameterDeclaration(index) as IFSharpTypeUsageOwnerNode;
-    typeUsage.GetFSharpTypeAnnotationUtil().SetTypeOwnerFcsType(typeUsageOwnerNode, fcsType);
+    typeUsage.GetFSharpModificationUtil().SetTypeOwnerFcsType(typeUsageOwnerNode, fcsType);
   }
 
   [NotNull]

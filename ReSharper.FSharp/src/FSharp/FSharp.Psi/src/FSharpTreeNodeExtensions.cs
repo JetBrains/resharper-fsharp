@@ -19,7 +19,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi
     public static bool IsFSharpSigFile([NotNull] this ITreeNode treeNode) =>
       treeNode.GetContainingFile() is IFSharpSigFile;
 
-    public static IFSharpTypeAnnotationUtil GetFSharpTypeAnnotationUtil([NotNull] this ITreeNode node) =>
-      node.GetSolution().GetComponent<LanguageManager>().GetService<IFSharpTypeAnnotationUtil>(node.Language);
+    public static IFSharpModificationUtil GetFSharpModificationUtil([NotNull] this ITreeNode node) =>
+      node.GetSolution().GetComponent<LanguageManager>().GetService<IFSharpModificationUtil>(node.Language);
   }
 }

@@ -2,6 +2,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Tests.Intentions.Intentions
 
 open JetBrains.ReSharper.Feature.Services.ContextActions
 open JetBrains.ReSharper.FeaturesTestFramework.Intentions
+open JetBrains.ReSharper.Plugins.FSharp
 open JetBrains.ReSharper.Plugins.FSharp.Tests
 
 
@@ -10,6 +11,12 @@ type FSharpContextActionExecuteTestBase<'T when 'T :> IContextAction and 'T: not
     inherit ContextActionExecuteTestBase<'T>()
 
     override x.RelativeTestDataPath = "features/intentions/" + x.ExtraPath
+
+    member x.DoNamedTestWithSignature() =
+        let testName = x.TestMethodName
+        let fsExt = FSharpProjectFileType.FsExtension
+        let fsiExt = FSharpSignatureProjectFileType.FsiExtension
+        x.DoTestSolution(testName + fsiExt, testName + fsExt)
 
 
 [<AbstractClass; FSharpTest>]

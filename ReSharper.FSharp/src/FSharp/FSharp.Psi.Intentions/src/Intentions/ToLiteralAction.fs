@@ -15,13 +15,6 @@ module ToLiteralAction =
 type ToLiteralAction(dataProvider: FSharpContextActionDataProvider) =
     inherit FSharpContextActionBase(dataProvider)
 
-    let getAttributeList (binding: IBinding): IAttributeList =
-        let attributeLists = binding.AttributeLists
-        if not attributeLists.IsEmpty then attributeLists.First() else
-
-        FSharpAttributesUtil.addAttributeListToLetBinding false binding
-        binding.AttributeLists[0]
-
     let rec isSimplePattern (fsPattern: IFSharpPattern): bool =
         match fsPattern with
         | :? IReferencePat as refPat ->
@@ -55,10 +48,10 @@ type ToLiteralAction(dataProvider: FSharpContextActionDataProvider) =
         isNotNull expr && expr.IsConstantValue()
 
     override x.ExecutePsiTransaction(_, _) =
-        let binding = dataProvider.GetSelectedElement<IBinding>()
+        let binding = dataProvider.GetSelectedElement<ITopBinding>()
         use writeCookie = WriteLockCookie.Create(binding.IsPhysical())
 
-        let attributeList = getAttributeList binding
+        let attributeList = FSharpAttributesUtil.getDeclarationAttributeList binding
         let attribute = binding.CreateElementFactory().CreateAttribute("Literal")
         FSharpAttributesUtil.addAttribute attributeList attribute |> ignore
 

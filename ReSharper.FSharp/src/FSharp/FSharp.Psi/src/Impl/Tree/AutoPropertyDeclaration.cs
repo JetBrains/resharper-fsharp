@@ -29,8 +29,17 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
         : null;
     }
 
+    public override bool IsStatic => StaticKeyword != null;
+    public override AccessRights GetAccessRights() => FSharpModifiersUtil.GetAccessRights(AccessModifier);
+
+    public override void SetAccessRights(AccessRights rights) =>
+      FSharpModifiersUtil.SetAccessRights(AccessModifier, rights);
+
     public override bool IsOverride => this.IsOverride();
     public override bool IsExplicitImplementation => this.IsExplicitImplementation();
+
+    public override void SetVirtual(bool value) =>
+      OverridableMemberDeclarationUtil.SetVirtual(this, value);
   }
 
   internal class AutoPropertyDeclaration : AutoPropertyDeclarationStub

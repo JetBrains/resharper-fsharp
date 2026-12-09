@@ -170,13 +170,13 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Util
     public static void SetParameterFcsType(this IList<IFSharpPattern> parameterPatternGroups,
       [NotNull] IFSharpParameterOwnerDeclaration paramOwnerDecl, FSharpParameterIndex index, FSharpType fcsType)
     {
-      var typeAnnotationUtil = paramOwnerDecl.GetFSharpTypeAnnotationUtil();
+      var modificationUtil = paramOwnerDecl.GetFSharpModificationUtil();
 
       if (parameterPatternGroups.GetParameterDeclaration(index) is IFSharpPattern paramPat &&
           paramPat.TryGetNameIdentifierOwner() is { } refPat)
       {
         var declPat = refPat.TryGetContainingParameterDeclarationPattern();
-        typeAnnotationUtil.SetPatternFcsType(declPat, fcsType);
+        modificationUtil.SetPatternFcsType(declPat, fcsType);
         return;
       }
 
@@ -188,7 +188,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Util
         if (groupPattern.IgnoreInnerParens() is ITypedPat { TypeUsage: ITupleTypeUsage tupleTypeUsage })
         {
           if (tupleTypeUsage.Items.ElementAtOrDefault(parameterIndex) is { } paramTypeUsage)
-            typeAnnotationUtil.ReplaceWithFcsType(paramTypeUsage, fcsType);
+            modificationUtil.ReplaceWithFcsType(paramTypeUsage, fcsType);
         }
         else
         {
@@ -203,21 +203,21 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Util
           var fcsGroupParameterCount = GetFcsGroupParameterCount(fcsParamGroup);
           if (fcsGroupParameterCount == 1)
           {
-            typeAnnotationUtil.SetPatternFcsType(groupPattern, fcsType);
+            modificationUtil.SetPatternFcsType(groupPattern, fcsType);
             return;
           }
 
           var factory = paramOwnerDecl.CreateElementFactory();
           var tupleTypeString = Enumerable.Repeat("_", fcsGroupParameterCount).Join(" * ");
           var newTypeUsage = factory.CreateTypeUsage(tupleTypeString, TypeUsageContext.TopLevel);
-          var typeUsage = (ITupleTypeUsage)typeAnnotationUtil.SetPatternTypeUsage(groupPattern, newTypeUsage).TypeUsage;
+          var typeUsage = (ITupleTypeUsage)modificationUtil.SetPatternTypeUsage(groupPattern, newTypeUsage).TypeUsage;
           if (typeUsage.Items.ElementAtOrDefault(parameterIndex) is { } paramTypeUsage)
-            typeAnnotationUtil.ReplaceWithFcsType(paramTypeUsage, fcsType);
+            modificationUtil.ReplaceWithFcsType(paramTypeUsage, fcsType);
         }
       }
       else
       {
-        typeAnnotationUtil.SetPatternFcsType(groupPattern, fcsType);
+        modificationUtil.SetPatternFcsType(groupPattern, fcsType);
       }
     }
 

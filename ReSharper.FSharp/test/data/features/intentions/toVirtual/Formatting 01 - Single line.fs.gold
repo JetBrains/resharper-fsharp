@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M: unit -> int
+    default this.{caret}M() = 1

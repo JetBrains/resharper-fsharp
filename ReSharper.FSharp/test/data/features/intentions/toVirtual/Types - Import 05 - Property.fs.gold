@@ -1,0 +1,7 @@
+﻿module Module
+
+open System.Text
+
+type A() =
+    abstract P: StringBuilder
+    default this.{caret}P = System.Text.StringBuilder()

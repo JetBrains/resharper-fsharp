@@ -1,0 +1,7 @@
+﻿module Module
+
+open System.Text
+
+type A() =
+    abstract M: unit -> StringBuilder
+    default this.{caret}M() = System.Text.StringBuilder()

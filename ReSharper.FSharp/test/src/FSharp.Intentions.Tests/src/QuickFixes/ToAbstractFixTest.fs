@@ -11,4 +11,5 @@ type ToAbstractFixTest() =
     override x.RelativeTestDataPath = "features/quickFixes/toAbstract"
 
     [<Test>] member x.``Abstract member 01``() = x.DoNamedTest()
+    [<Test>] member x.``Abstract member 02 - Xml doc``() = x.DoNamedTest()
     [<Test>] member x.``Base type 01``() = x.DoNamedTest()

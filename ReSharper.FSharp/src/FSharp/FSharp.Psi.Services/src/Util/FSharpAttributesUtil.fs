@@ -4,8 +4,11 @@ open System
 open JetBrains.Diagnostics
 open JetBrains.Metadata.Reader.API
 open JetBrains.ReSharper.Plugins.FSharp.Psi
+open JetBrains.ReSharper.Plugins.FSharp.Psi.Impl
+open JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Tree
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Parsing
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Tree
+open JetBrains.ReSharper.Plugins.FSharp.Psi.Util
 open JetBrains.ReSharper.Plugins.FSharp.Util
 open JetBrains.ReSharper.Psi
 open JetBrains.ReSharper.Psi.ExtensionsAPI.Tree
@@ -70,44 +73,45 @@ let removeAttributeOrList (attr: IAttribute) =
         removeAttributeFromList attr
 
 
-let addAttributeListWithIndent (anchor: ITreeNode) =
+let addAttributeList (anchor: ITreeNode) =
     let attrList = anchor.CreateElementFactory().CreateEmptyAttributeList()
     addNodeBefore anchor attrList
 
 let addOuterAttributeList (decl: ITreeNode) =
-    addAttributeListWithIndent decl.FirstChild
+    let firstChild = decl.FirstChild
 
-let addAttributeList (anchor: ITreeNode) =
-    addAttributeListWithIndent anchor
+    let anchor =
+        match firstChild with
+        | :? XmlDocBlock -> skipMatchingNodesAfter isWhitespace firstChild
+        | _ -> firstChild
+
+    addAttributeList anchor
 
 
 let addAttributeListToTypeDeclaration (decl: IFSharpTypeOrExtensionDeclaration) =
     let attrList = decl.CreateElementFactory().CreateEmptyAttributeList()
     addNodeAfter decl.TypeKeyword attrList
 
-let addAttributeListToLetBinding newLine (binding: IBinding) =
-    if newLine then
-        addOuterAttributeList binding
-    else
-        let inlineKeyword = binding.InlineKeyword
-        if isNotNull inlineKeyword then
-            addAttributeList inlineKeyword else
+let addAttributeListToLetBinding (binding: IBinding) =
+    let inlineKeyword = binding.InlineKeyword
+    if isNotNull inlineKeyword then
+        addAttributeList inlineKeyword else
 
-        let mutableKeyword = binding.MutableKeyword
-        if isNotNull mutableKeyword then
-            addAttributeList mutableKeyword else
+    let mutableKeyword = binding.MutableKeyword
+    if isNotNull mutableKeyword then
+        addAttributeList mutableKeyword else
 
-        let headPattern = binding.HeadPattern
-        if isNotNull headPattern then
-            addAttributeList headPattern else
+    let headPattern = binding.HeadPattern
+    if isNotNull headPattern then
+        addAttributeList headPattern else
 
-        addOuterAttributeList binding
+    addOuterAttributeList binding
 
 
 let isOuterAttributeList (typeDecl: IFSharpTypeOrExtensionDeclaration) (attrList: IAttributeList) =
     attrList.GetTreeStartOffset().Offset < typeDecl.TypeKeyword.GetTreeStartOffset().Offset
 
-let getTypeDeclarationAttributeList (typeDecl: #IFSharpTypeOrExtensionDeclaration) =
+let getTypeDeclarationAttributeList (typeDecl: IFSharpTypeOrExtensionDeclaration) =
     if typeDecl.IsPrimary then
         let attributeLists = typeDecl.AttributeLists
         if attributeLists.Count > 0 && isOuterAttributeList typeDecl attributeLists[0] then
@@ -120,6 +124,33 @@ let getTypeDeclarationAttributeList (typeDecl: #IFSharpTypeOrExtensionDeclaratio
         if attributeLists.IsEmpty then
             addAttributeListToTypeDeclaration typeDecl
         typeDecl.AttributeLists[0]
+
+let getDeclarationAttributeList (decl: IAttributesOwnerDeclaration) =
+    match decl with
+    | :? IFSharpTypeOrExtensionDeclaration as typeDecl -> getTypeDeclarationAttributeList typeDecl
+    | _ ->
+
+    if decl.AttributeLists.IsEmpty then
+        match decl with
+        | :? IBinding as binding -> addAttributeListToLetBinding binding
+        | _ -> addOuterAttributeList decl
+
+    decl.AttributeLists[0]
+
+let getParameterAttributeLists (paramDecl: IFSharpParameterDeclaration) =
+    match paramDecl with
+    | :? IFSharpPattern as pattern ->
+        match pattern.IgnoreInnerParens() with
+        | :? IAttribPat as attribPat -> Seq.toList attribPat.AttributeLists
+        | _ -> []
+    | _ -> []
+
+let getParameterAttributeListGroups (decl: IOverridableMemberDeclaration) =
+    decl.GetParameterPatterns()
+    |> Seq.map (fun pattern ->
+        let paramDecls = FSharpParameterDeclarationUtil.GetParameterDeclarations(pattern)
+        paramDecls |> Seq.map getParameterAttributeLists |> Seq.toList)
+    |> Seq.toList
 
 let resolvesToType (clrTypeName: IClrTypeName) (attr: IAttribute) =
     let reference = attr.ReferenceName.Reference

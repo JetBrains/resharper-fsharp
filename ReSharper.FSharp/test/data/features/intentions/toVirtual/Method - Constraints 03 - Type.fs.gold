@@ -1,0 +1,7 @@
+﻿module Module
+
+open System
+
+type A() =
+    abstract M<'T when 'T :> IDisposable> : x: 'T -> unit
+    default this.{caret}M<'T when 'T :> System.IDisposable>(x: 'T) = x.Dispose()

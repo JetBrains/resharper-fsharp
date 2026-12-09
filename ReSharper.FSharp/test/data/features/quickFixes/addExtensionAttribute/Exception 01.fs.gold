@@ -1,0 +1,8 @@
+﻿namespace Ns
+
+open System.Runtime.CompilerServices
+
+[<Extension>]
+exception E of int with
+    [<{caret}Extension>]
+    static member M() = ()

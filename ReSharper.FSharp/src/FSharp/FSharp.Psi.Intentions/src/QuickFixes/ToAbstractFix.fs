@@ -25,6 +25,6 @@ type ToAbstractFix(typeDecl: IFSharpTypeDeclaration) =
     override x.ExecutePsiTransaction _ =
         use writeCookie = WriteLockCookie.Create(typeDecl.IsPhysical())
 
-        let attributeList = getTypeDeclarationAttributeList typeDecl
+        let attributeList = getDeclarationAttributeList typeDecl
         let attribute = typeDecl.CreateElementFactory().CreateAttribute("AbstractClass")
         addAttribute attributeList attribute |> ignore

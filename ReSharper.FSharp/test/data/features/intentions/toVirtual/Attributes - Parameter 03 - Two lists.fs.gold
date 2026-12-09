@@ -1,0 +1,7 @@
+﻿module Module
+
+open System.Runtime.InteropServices
+
+type A() =
+    abstract M: x: int * [<Optional>] [<DefaultParameterValue(2)>] y: int -> int
+    default this.{caret}M(x: int, [<Optional>] [<DefaultParameterValue(2)>] y: int) = x + y

@@ -6,7 +6,6 @@ open JetBrains.ReSharper.Plugins.FSharp.Psi
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Features.Util.FcsTypeUtil
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Impl
 open JetBrains.ReSharper.Plugins.FSharp.Psi.Tree
-open JetBrains.ReSharper.Psi
 open JetBrains.ReSharper.Psi.ExtensionsAPI.Tree
 
 let updateTypeUsage (fcsType: FSharpType) (typeUsage: ITypeUsage) =
@@ -79,19 +78,3 @@ let rec navigateTuplePath path (typeUsage: ITypeUsage) : ITypeUsage =
     | _, _ :: _ -> null
 
     | typeUsage, _ -> typeUsage.IgnoreParentParens()
-
-
-[<Language(typeof<FSharpLanguage>)>]
-type FSharpTypeAnnotationUtil() =
-    interface IFSharpTypeAnnotationUtil with
-        member this.SetPatternFcsType(pattern, fcsType) =
-            TypeAnnotationUtil.specifyPatternType fcsType pattern
-
-        member this.SetTypeOwnerFcsType(typeUsageOwnerNode, fcsType) =
-            TypeAnnotationUtil.setTypeOwnerType fcsType typeUsageOwnerNode
-
-        member this.ReplaceWithFcsType(typeUsage, fcsType) =
-            updateTypeUsage fcsType typeUsage
-
-        member this.SetPatternTypeUsage(pattern, typeUsage) =
-            TypeAnnotationUtil.setPatternTypeUsage pattern typeUsage

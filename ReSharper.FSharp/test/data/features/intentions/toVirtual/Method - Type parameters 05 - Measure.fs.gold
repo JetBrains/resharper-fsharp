@@ -1,0 +1,5 @@
+﻿module Module
+
+type A() =
+    abstract M<[<Measure>] 'u> : x: float<'u> -> float<'u>
+    default this.{caret}M<[<Measure>] 'u>(x: float<'u>) = x
