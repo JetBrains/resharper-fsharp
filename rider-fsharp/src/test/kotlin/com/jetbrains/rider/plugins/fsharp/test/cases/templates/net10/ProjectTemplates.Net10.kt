@@ -4,7 +4,7 @@ import com.jetbrains.rider.test.annotations.Mute
 import com.jetbrains.rider.test.annotations.Subsystem
 import com.jetbrains.rider.test.annotations.TestEnvironment
 import com.jetbrains.rider.test.annotations.TestSettings
-import com.jetbrains.rider.test.annotations.report.ChecklistItems
+import com.jetbrains.rider.test.annotations.report.ChecklistItem
 import com.jetbrains.rider.test.base.sdk.ClassLibProjectTemplateTestBase
 import com.jetbrains.rider.test.base.sdk.ConsoleAppProjectTemplateTestBase
 import com.jetbrains.rider.test.base.sdk.XUnitProjectTemplateTestBase
@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Tag
 @Subsystem(SubsystemConstants.PROJECT_TEMPLATES)
 class Net10 {
     @Nested
-    @ChecklistItems(["New Solution or New Project Wizard/Project templates basic creation/Class libraries"])
+    @ChecklistItem("New Solution or New Project Wizard", "Project templates basic creation", "Class libraries")
     inner class ClassLibProjectTemplateTest : ClassLibProjectTemplateTestBase(ProjectTemplates.Sdk.Net10.FSharp.classLibrary) {
         override val targetFramework: String = "net10.0"
         override val buildFilesIgnoreList: Set<Regex> = setOf(
@@ -38,7 +38,7 @@ class Net10 {
     }
 
     @Nested
-    @ChecklistItems(["New Solution or New Project Wizard/Project templates basic creation/Console apps"])
+    @ChecklistItem("New Solution or New Project Wizard", "Project templates basic creation", "Console apps")
     inner class ConsoleAppProjectTemplateTest : ConsoleAppProjectTemplateTestBase(ProjectTemplates.Sdk.Net10.FSharp.consoleApplication) {
         override val breakpointLine: Int = 2
         override val expectedOutput: String = "Hello from F#"
@@ -56,7 +56,7 @@ class Net10 {
     }
 
     @Nested
-    @ChecklistItems(["New Solution or New Project Wizard/Project templates basic creation/Unit Tests"])
+    @ChecklistItem("New Solution or New Project Wizard", "Project templates basic creation", "Unit Tests")
     inner class XUnitProjectTemplateTest : XUnitProjectTemplateTestBase(ProjectTemplates.Sdk.Net10.FSharp.xUnit) {
         override val sessionElements: Int = 3
         override val debugFileName: String = "Tests.fs"
