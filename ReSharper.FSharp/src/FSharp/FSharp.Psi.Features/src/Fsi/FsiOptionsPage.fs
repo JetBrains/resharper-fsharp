@@ -12,8 +12,6 @@ open JetBrains.Application.UI.Options
 open JetBrains.Application.UI.Options.OptionsDialog.SimpleOptions.ViewModel
 open JetBrains.DataFlow
 open JetBrains.Lifetimes
-open JetBrains.IDE.UI
-open JetBrains.IDE.UI.Extensions
 open JetBrains.ProjectModel
 open JetBrains.ProjectModel.Resources
 open JetBrains.ReSharper.Plugins.FSharp.ProjectModel
@@ -26,6 +24,8 @@ open JetBrains.Rider.Backend.Product
 open JetBrains.Rider.Model.UIAutomation
 open JetBrains.UI.RichText
 open JetBrains.Util
+open JetBrains.ViewModels.UI
+open JetBrains.ViewModels.UI.Extensions
 
 [<OptionsPage("FsiOptionsPage", "Fsi", typeof<ProjectModelThemedIcons.Fsharp>, HelpKeyword = fsiHelpKeyword)>]
 type FsiOptionsPage(lifetime: Lifetime, optionsPageContext, settings, settingsSchema, fsiDetector: ILazy<FsiDetector>,
