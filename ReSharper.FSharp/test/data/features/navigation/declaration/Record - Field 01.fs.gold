@@ -3,8 +3,8 @@
     TO: [O] { |F|: int } RANGE: (30,31) @ Record - Field 01.fs
     Menu item (enabled) :
       icon: Fsharp
-      text: Record - Field 01.fs<font color="06C"> (4)</font>
-      tail: <font color="FF6D6D6D">in <TestProject></font>
+      text: Record - Field 01.fs<font color="HotTrack"> (4)</font>
+      tail: <font color="GrayText">in <TestProject></font>
       tooltip: { **F**: int }
     Navigation result:
       opened file: Record - Field 01.fs
@@ -19,8 +19,8 @@
     TO: [O] { |F|: int } RANGE: (30,31) @ Record - Field 01.fsi
     Menu item (enabled) :
       icon: FsharpSignature
-      text: Record - Field 01.fsi<font color="06C"> (4)</font>
-      tail: <font color="FF6D6D6D">in <TestProject></font>
+      text: Record - Field 01.fsi<font color="HotTrack"> (4)</font>
+      tail: <font color="GrayText">in <TestProject></font>
       tooltip: { **F**: int }
     Navigation result:
       opened file: Record - Field 01.fsi
