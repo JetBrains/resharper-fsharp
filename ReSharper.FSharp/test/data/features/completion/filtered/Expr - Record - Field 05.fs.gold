@@ -1,5 +1,5 @@
 ﻿Completion: Basic
-Count: 3658
+Count: 3661
 Focus: Soft
 Rules: [\w] => add_to_prefix
 Range: "♦ }"
@@ -128,6 +128,9 @@ WebExtensions
 #r
 #time
 #warnon
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
                             [TypesAndNamespaces, NotImportedType, NormalSelectionPriority^, FromFullEvaluation, Other^]
 ADVF |(in System.Runtime.InteropServices.ComTypes)
 ASCIIEncoding |(in System.Text)
@@ -139,7 +142,7 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3648 more items ..
+.. +3651 more items ..
 
 ##### ALPHABETIC SORT #####
 
@@ -204,6 +207,9 @@ TaskBuilderExtensions
 Unchecked
 ValueOption
 WebExtensions
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 abstract
 and
 as
@@ -272,4 +278,4 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3648 more items ..
+.. +3651 more items ..

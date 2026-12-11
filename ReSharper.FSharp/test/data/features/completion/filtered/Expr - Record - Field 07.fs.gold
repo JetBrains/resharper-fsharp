@@ -1,6 +1,6 @@
 ﻿Completion: Basic
 Prefix: "S"
-Count: 939
+Count: 941
 Focus: Soft
 Rules: [\w] => add_to_prefix
 Range: "S♦"
@@ -19,10 +19,13 @@ Ṣystem
 ṣig
 ṣtatic
 ṣtruct
-                            [FromLightEvaluation^, TypesAndNamespaces, ImportedType]
+                            [TypesAndNamespaces, ImportedType]
 CompilerṢervices
 FṢharp
 NonṢtructuralComparison
+                            [FromLightEvaluation^]
+__ṢOURCE_DIRECTORY__
+__ṢOURCE_FILE__
                             [PrefixMatch, TypesAndNamespaces, NotImportedType, FromFullEvaluation]
 ṢByte |(in System)
 ṢByteConverter |(in System.ComponentModel)
@@ -34,7 +37,7 @@ ṢHA256 |(in System.Security.Cryptography)
 ṢHA256CryptoServiceProvider |(in System.Security.Cryptography)
 ṢHA256Managed |(in System.Security.Cryptography)
 ṢHA384 |(in System.Security.Cryptography)
-.. +929 more items ..
+.. +931 more items ..
 
 ##### ALPHABETIC SORT #####
 
@@ -48,6 +51,8 @@ Ṣeq
 Ṣet
 Ṣtring
 Ṣystem
+__ṢOURCE_DIRECTORY__
+__ṢOURCE_FILE__
 ṣig
 ṣtatic
 ṣtruct
@@ -62,4 +67,4 @@ AesCryptoṢerviceProvider |(in System.Security.Cryptography)
 AnonymousPipeClientṢtream |(in System.IO.Pipes)
 AnonymousPipeṢerverStream |(in System.IO.Pipes)
 AnonymousPipeṢerverStreamAcl |(in System.IO.Pipes)
-.. +929 more items ..
+.. +931 more items ..
