@@ -3,16 +3,16 @@
     TO: [O] |Ok| 123 RANGE: (15,17) @ Compiled union case.fs
     Menu item (enabled) :
       icon: UsageInstanceCreation
-      text: Module      **<font color="FFD5A286">Ok** 123</font><font color="06C"> (3)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module      **<font color="FFD5A286">Ok** 123</font><font color="HotTrack"> (3)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: **Ok** 123
     Navigation result:
       caret did not move
     TO: [O] |Ok| 123 RANGE: (22,24) @ Compiled union case.fs
     Menu item (enabled) :
       icon: UsageInstanceCreation
-      text: Module      **<font color="FFD5A286">Ok** 123</font><font color="06C"> (4)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module      **<font color="FFD5A286">Ok** 123</font><font color="HotTrack"> (4)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: **Ok** 123
     Navigation result:
       opened file: Compiled union case.fs

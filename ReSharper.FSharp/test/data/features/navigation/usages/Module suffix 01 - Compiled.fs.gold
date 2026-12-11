@@ -3,16 +3,16 @@
     TO: [O] |List|.append |> ignore RANGE: (15,19) @ Module suffix 01 - Compiled.fs
     Menu item (enabled) :
       icon: UsageOther
-      text: Module      **<font color="FFD5A286">List**.append |> ignore</font><font color="06C"> (3)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module      **<font color="FFD5A286">List**.append |> ignore</font><font color="HotTrack"> (3)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: **List**.append |> ignore
     Navigation result:
       caret did not move
     TO: [O] |List|.append |> ignore RANGE: (37,41) @ Module suffix 01 - Compiled.fs
     Menu item (enabled) :
       icon: UsageOther
-      text: Module      **<font color="FFD5A286">List**.append |> ignore</font><font color="06C"> (4)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module      **<font color="FFD5A286">List**.append |> ignore</font><font color="HotTrack"> (4)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: **List**.append |> ignore
     Navigation result:
       opened file: Module suffix 01 - Compiled.fs

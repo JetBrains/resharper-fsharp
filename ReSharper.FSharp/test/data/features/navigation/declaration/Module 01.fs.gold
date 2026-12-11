@@ -3,8 +3,8 @@
     TO: [O] module |Nested| = RANGE: (22,28) @ Module 01.fs
     Menu item (enabled) :
       icon: Fsharp
-      text: Module 01.fs<font color="06C"> (3)</font>
-      tail: <font color="FF6D6D6D">in <TestProject></font>
+      text: Module 01.fs<font color="HotTrack"> (3)</font>
+      tail: <font color="GrayText">in <TestProject></font>
       tooltip: module **Nested** =
     Navigation result:
       opened file: Module 01.fs
@@ -19,8 +19,8 @@
     TO: [O] module |Nested| = RANGE: (22,28) @ Module 01.fsi
     Menu item (enabled) :
       icon: FsharpSignature
-      text: Module 01.fsi<font color="06C"> (3)</font>
-      tail: <font color="FF6D6D6D">in <TestProject></font>
+      text: Module 01.fsi<font color="HotTrack"> (3)</font>
+      tail: <font color="GrayText">in <TestProject></font>
       tooltip: module **Nested** =
     Navigation result:
       opened file: Module 01.fsi

@@ -3,8 +3,8 @@
     TO: [O] let _ = |{ r with A = 1 }| RANGE: (122,138) @ Record Ctor 03.fs
     Menu item (enabled) :
       icon: UsageInstanceCreation
-      text: Module      <font color="FFD5A286">let _ = **{ r with A = 1 }</font>**<font color="06C"> (11)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module      <font color="FFD5A286">let _ = **{ r with A = 1 }</font>**<font color="HotTrack"> (11)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: let _ = **{ r with A = 1 }**
     Navigation result:
       opened file: Record Ctor 03.fs
@@ -18,8 +18,8 @@
     TO: [O] let r: |R2| = Unchecked.defaultof<_> RANGE: (86,88) @ Record Ctor 03.fs
     Menu item (enabled) :
       icon: UsageOther
-      text: Module.r      <font color="FFD5A286">let r: **R2** = Unchecked.defaultof<_></font><font color="06C"> (10)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module.r      <font color="FFD5A286">let r: **R2** = Unchecked.defaultof<_></font><font color="HotTrack"> (10)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: let r: **R2** = Unchecked.defaultof<_>
     Navigation result:
       opened file: Record Ctor 03.fs

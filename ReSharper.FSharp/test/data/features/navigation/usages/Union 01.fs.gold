@@ -3,8 +3,8 @@
     TO: [O] |U| a = U.A; RANGE: (70,71) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageLocalVariableDeclaration
-      text: Class1.Class1      **<font color="FFD5A286">U** a = U.A;</font><font color="06C"> (7)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      **<font color="FFD5A286">U** a = U.A;</font><font color="HotTrack"> (7)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: **U** a = U.A;
     Navigation result:
       opened file: Union 01.cs
@@ -19,8 +19,8 @@
     TO: [R] U a = U.|A|; RANGE: (78,79) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageRead
-      text: Class1.Class1      <font color="FFD5A286">U a = U.**A**;</font><font color="06C"> (7)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">U a = U.**A**;</font><font color="HotTrack"> (7)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: U a = U.**A**;
     Navigation result:
       opened file: Union 01.cs
@@ -35,8 +35,8 @@
     TO: [O] U a = |U|.A; RANGE: (76,77) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageStaticClassMemberAccess
-      text: Class1.Class1      <font color="FFD5A286">U a = **U**.A;</font><font color="06C"> (7)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">U a = **U**.A;</font><font color="HotTrack"> (7)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: U a = **U**.A;
     Navigation result:
       opened file: Union 01.cs
@@ -51,8 +51,8 @@
     TO: [I] U.B b = (U.B)U.|NewB|(123); RANGE: (100,104) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageInvocation
-      text: Class1.Class1      <font color="FFD5A286">U.B b = (U.B)U.**NewB**(123);</font><font color="06C"> (8)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">U.B b = (U.B)U.**NewB**(123);</font><font color="HotTrack"> (8)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: U.B b = (U.B)U.**NewB**(123);
     Navigation result:
       opened file: Union 01.cs
@@ -67,8 +67,8 @@
     TO: [O] U.|B| b = (U.B)U.NewB(123); RANGE: (87,88) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageLocalVariableDeclaration
-      text: Class1.Class1      <font color="FFD5A286">U.**B** b = (U.B)U.NewB(123);</font><font color="06C"> (8)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">U.**B** b = (U.B)U.NewB(123);</font><font color="HotTrack"> (8)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: U.**B** b = (U.B)U.NewB(123);
     Navigation result:
       opened file: Union 01.cs
@@ -83,8 +83,8 @@
     TO: [O] |U|.B b = (U.B)U.NewB(123); RANGE: (85,86) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageNestedClassAccess
-      text: Class1.Class1      **<font color="FFD5A286">U**.B b = (U.B)U.NewB(123);</font><font color="06C"> (8)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      **<font color="FFD5A286">U**.B b = (U.B)U.NewB(123);</font><font color="HotTrack"> (8)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: **U**.B b = (U.B)U.NewB(123);
     Navigation result:
       opened file: Union 01.cs
@@ -99,8 +99,8 @@
     TO: [O] U.B b = (|U|.B)U.NewB(123); RANGE: (94,95) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageNestedClassAccess
-      text: Class1.Class1      <font color="FFD5A286">U.B b = (**U**.B)U.NewB(123);</font><font color="06C"> (8)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">U.B b = (**U**.B)U.NewB(123);</font><font color="HotTrack"> (8)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: U.B b = (**U**.B)U.NewB(123);
     Navigation result:
       opened file: Union 01.cs
@@ -115,8 +115,8 @@
     TO: [O] U.B b = (U.B)|U|.NewB(123); RANGE: (98,99) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageStaticClassMemberAccess
-      text: Class1.Class1      <font color="FFD5A286">U.B b = (U.B)**U**.NewB(123);</font><font color="06C"> (8)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">U.B b = (U.B)**U**.NewB(123);</font><font color="HotTrack"> (8)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: U.B b = (U.B)**U**.NewB(123);
     Navigation result:
       opened file: Union 01.cs
@@ -131,8 +131,8 @@
     TO: [O] U.B b = (U.|B|)U.NewB(123); RANGE: (96,97) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageTypeConversions
-      text: Class1.Class1      <font color="FFD5A286">U.B b = (U.**B**)U.NewB(123);</font><font color="06C"> (8)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">U.B b = (U.**B**)U.NewB(123);</font><font color="HotTrack"> (8)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: U.B b = (U.**B**)U.NewB(123);
     Navigation result:
       opened file: Union 01.cs
@@ -147,8 +147,8 @@
     TO: [O] var aTag = |U|.Tags.A; RANGE: (170,171) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageNestedClassAccess
-      text: Class1.Class1      <font color="FFD5A286">var aTag = **U**.Tags.A;</font><font color="06C"> (13)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">var aTag = **U**.Tags.A;</font><font color="HotTrack"> (13)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: var aTag = **U**.Tags.A;
     Navigation result:
       opened file: Union 01.cs
@@ -163,8 +163,8 @@
     TO: [R] var aTag = U.Tags.|A|; RANGE: (177,178) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageRead
-      text: Class1.Class1      <font color="FFD5A286">var aTag = U.Tags.**A**;</font><font color="06C"> (13)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">var aTag = U.Tags.**A**;</font><font color="HotTrack"> (13)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: var aTag = U.Tags.**A**;
     Navigation result:
       opened file: Union 01.cs
@@ -179,8 +179,8 @@
     TO: [O] var bTag = |U|.Tags.B; RANGE: (195,196) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageNestedClassAccess
-      text: Class1.Class1      <font color="FFD5A286">var bTag = **U**.Tags.B;</font><font color="06C"> (14)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">var bTag = **U**.Tags.B;</font><font color="HotTrack"> (14)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: var bTag = **U**.Tags.B;
     Navigation result:
       opened file: Union 01.cs
@@ -195,8 +195,8 @@
     TO: [R] var bTag = U.Tags.|B|; RANGE: (202,203) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageRead
-      text: Class1.Class1      <font color="FFD5A286">var bTag = U.Tags.**B**;</font><font color="06C"> (14)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">var bTag = U.Tags.**B**;</font><font color="HotTrack"> (14)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: var bTag = U.Tags.**B**;
     Navigation result:
       opened file: Union 01.cs
@@ -211,8 +211,8 @@
     TO: [R] var isA = a.|IsA|; RANGE: (128,131) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageRead
-      text: Class1.Class1      <font color="FFD5A286">var isA = a.**IsA**;</font><font color="06C"> (10)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">var isA = a.**IsA**;</font><font color="HotTrack"> (10)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: var isA = a.**IsA**;
     Navigation result:
       opened file: Union 01.cs
@@ -227,8 +227,8 @@
     TO: [R] var isB = b.|IsB|; RANGE: (149,152) @ Union 01.cs
     Menu item (enabled) :
       icon: UsageRead
-      text: Class1.Class1      <font color="FFD5A286">var isB = b.**IsB**;</font><font color="06C"> (11)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Class1.Class1      <font color="FFD5A286">var isB = b.**IsB**;</font><font color="HotTrack"> (11)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: var isB = b.**IsB**;
     Navigation result:
       opened file: Union 01.cs
@@ -243,8 +243,8 @@
     TO: [O] match |A| with RANGE: (54,55) @ Union 01.fs
     Menu item (enabled) :
       icon: UsageInstanceCreation
-      text: Module      <font color="FFD5A286">match **A** with</font><font color="06C"> (7)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module      <font color="FFD5A286">match **A** with</font><font color="HotTrack"> (7)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: match **A** with
     Navigation result:
       opened file: Union 01.fs
@@ -259,8 +259,8 @@
     TO: [O] | |B| _ -> () RANGE: (63,64) @ Union 01.fs
     Menu item (enabled) :
       icon: UsagePatternChecking
-      text: Module      <font color="FFD5A286">| **B** _ -> ()</font><font color="06C"> (8)</font>
-      tail: <font color="FF6D6D6D">in <Root Namespace></font>
+      text: Module      <font color="FFD5A286">| **B** _ -> ()</font><font color="HotTrack"> (8)</font>
+      tail: <font color="GrayText">in <Root Namespace></font>
       tooltip: | **B** _ -> ()
     Navigation result:
       opened file: Union 01.fs
