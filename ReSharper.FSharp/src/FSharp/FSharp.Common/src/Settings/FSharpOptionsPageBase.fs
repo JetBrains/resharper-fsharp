@@ -4,9 +4,9 @@ open System
 open System.Linq.Expressions
 open JetBrains.Application.Settings
 open JetBrains.DataFlow
-open JetBrains.IDE.UI.Extensions
 open JetBrains.IDE.UI.Options
 open JetBrains.UI.RichText
+open JetBrains.ViewModels.UI.Extensions
 
 [<AbstractClass>]
 type FSharpOptionsPageBase(lifetime, optionsPageContext, settings) =
