@@ -1,5 +1,5 @@
 ﻿Completion: Basic
-Count: 3882
+Count: 3885
 Focus: Soft
 Rules: [\w] => add_to_prefix
 Range: "♦"
@@ -243,6 +243,9 @@ voption
 #warnon
 FSharpFunc
 Failure                     exn
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 abs                         ^T
 acos                        ^T
 array2D                     'T array2d
@@ -362,7 +365,7 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3872 more items ..
+.. +3875 more items ..
 
 ##### ALPHABETIC SORT #####
 
@@ -535,6 +538,9 @@ ValueSome                   'T voption
 VolatileFieldAttribute
 WarnOnWithoutNullArgumentAttribute
 WebExtensions
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 abs                         ^T
 acos                        ^T
 and
@@ -718,4 +724,4 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3872 more items ..
+.. +3875 more items ..

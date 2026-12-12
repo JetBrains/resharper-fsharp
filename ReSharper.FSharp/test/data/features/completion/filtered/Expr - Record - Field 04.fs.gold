@@ -1,5 +1,5 @@
 ﻿Completion: Basic
-Count: 3610
+Count: 3613
 Focus: Soft
 Rules: [\w] => add_to_prefix
 Range: "♦ }"
@@ -78,6 +78,9 @@ yield
 #r
 #time
 #warnon
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
                             [TypesAndNamespaces, NotImportedType, NormalSelectionPriority^, FromFullEvaluation, Other^]
 ADVF |(in System.Runtime.InteropServices.ComTypes)
 ASCIIEncoding |(in System.Text)
@@ -89,7 +92,7 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3600 more items ..
+.. +3603 more items ..
 
 ##### ALPHABETIC SORT #####
 
@@ -107,6 +110,9 @@ F3                          int
 #r
 #time
 #warnon
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 abstract
 and
 as
@@ -174,4 +180,4 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3600 more items ..
+.. +3603 more items ..

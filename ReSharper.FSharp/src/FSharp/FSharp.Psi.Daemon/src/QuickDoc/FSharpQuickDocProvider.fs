@@ -5,7 +5,6 @@ open FSharp.Compiler.Text
 open FSharp.Compiler.Tokenization
 open JetBrains.Application.DataContext
 open JetBrains.Application.Parts
-open JetBrains.DocumentManagers
 open JetBrains.ReSharper.Daemon.Tooltips
 open JetBrains.ReSharper.Feature.Services.QuickDoc
 open JetBrains.ReSharper.Plugins.FSharp.Psi
@@ -28,25 +27,17 @@ module FSharpQuickDoc =
         let tokenType = token.GetTokenType()
 
         if tokenType == FSharpTokenType.KEYWORD_STRING_SOURCE_DIRECTORY then
-            let sourceFile = token.FSharpFile.GetSourceFile()
-            if isNull sourceFile then None else
-
-            let path = sourceFile.Document.TryGetFilePath()
-            if path.IsEmpty then None else
-
-            createKeywordTooltipText TextTag.StringLiteral $"\"{path.Directory.FullPath}\""
-            |> Some
+            tryGetDirectoryFullPath token
+            |> Option.map (createKeywordTooltipText TextTag.StringLiteral)
 
         elif tokenType == FSharpTokenType.KEYWORD_STRING_SOURCE_FILE then
-             token.FSharpFile.GetSourceFile()
-             |> Option.ofObj
-             |> Option.map (fun x -> createKeywordTooltipText TextTag.StringLiteral $"\"{x.Name}\"")
+             tryGetSourceFileName token
+             |> Option.map (fun x -> createKeywordTooltipText TextTag.StringLiteral $"\"{x}\"")
 
         elif tokenType == FSharpTokenType.KEYWORD_STRING_LINE then
-            token.GetStartLine().Plus1().ToString()
-            |> createKeywordTooltipText TextTag.NumericLiteral
-            |> Some
-        
+            getLineNumberString token
+            |> Option.map (createKeywordTooltipText TextTag.NumericLiteral)
+
         else None
 
     let getFSharpToolTipText (token: IFSharpIdentifier) : ToolTipText option =

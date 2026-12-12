@@ -1,5 +1,5 @@
 ﻿Completion: Basic
-Count: 3809
+Count: 3812
 Focus: Soft
 Rules: [\w] => add_to_prefix
 Range: "| Some(♦)"
@@ -278,6 +278,9 @@ voption
 #time
 #warnon
 FSharpFunc
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 ctx                         Current file context
 nguid                       Insert new GUID
                             [TypesAndNamespaces, NotImportedType, NormalSelectionPriority^, FromFullEvaluation, Other^]
@@ -291,7 +294,7 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3799 more items ..
+.. +3802 more items ..
 
 ##### ALPHABETIC SORT #####
 
@@ -467,6 +470,9 @@ ValueSome                   'T voption
 VolatileFieldAttribute
 WarnOnWithoutNullArgumentAttribute
 WebExtensions
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 abstract
 and
 array
@@ -575,4 +581,4 @@ AccessControlSections |(in System.Security.AccessControl)
 AccessControlType |(in System.Security.AccessControl)
 AccessRule |(in System.Security.AccessControl)
 AccessViolationException |(in System)
-.. +3799 more items ..
+.. +3802 more items ..

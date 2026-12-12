@@ -3,6 +3,7 @@ module JetBrains.ReSharper.Plugins.FSharp.Psi.PsiUtil
 
 open FSharp.Compiler.Text
 open JetBrains.Annotations
+open JetBrains.DocumentManagers
 open JetBrains.DocumentModel
 open JetBrains.ProjectModel
 open JetBrains.ReSharper.Feature.Services.ExpressionSelection
@@ -589,3 +590,28 @@ let moveCommentsAndWhitespaceAfterAnchor (anchor: ITreeNode) (node: ITreeNode) =
 
 let moveCommentsAndWhitespaceInside (node: ITreeNode) =
     moveCommentsAndWhitespaceAfterAnchor node.LastChild node
+
+
+let tryGetDirectoryFullPath (node: ITreeNode) =
+    if isNull node then None else
+
+    let sourceFile = node.GetSourceFile()
+    if isNull sourceFile then None else
+
+    let path = sourceFile.Document.TryGetFilePath()
+    if path.IsEmpty then None else
+
+    Some path.Directory.FullPath
+
+let tryGetSourceFileName (node: ITreeNode) =
+    if isNull node then None else
+
+    node.GetSourceFile()
+    |> Option.ofObj
+    |> Option.map _.Name
+
+let getLineNumberString (node: ITreeNode) =
+    if isNull node then None else
+
+    node.GetStartLine().Plus1().ToString()
+    |> Some
