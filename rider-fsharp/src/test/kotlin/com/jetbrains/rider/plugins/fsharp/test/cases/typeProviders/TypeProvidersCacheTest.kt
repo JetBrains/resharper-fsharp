@@ -24,6 +24,7 @@ import com.jetbrains.rider.test.shared.constants.TeamCityTags
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.nio.file.Path
+import java.time.Duration
 import kotlin.io.path.createDirectory
 import kotlin.io.path.pathString
 
@@ -56,10 +57,8 @@ class TypeProvidersCacheTest : BaseTypeProvidersTest() {
     checkTypeProviders(Path.of(testGoldFile.pathString + "_after"), defaultSourceFile)
   }
 
-  // TODO: invalidate the daemon on the provider invalidation
   @Test
-  @Mutes([Mute("RIDER-111885", platforms = [PlatformType.LINUX_ALL, PlatformType.MAC_OS_ALL]),
-         Mute("RIDER-121793")])
+  @Mutes([Mute("RIDER-111885", platforms = [PlatformType.LINUX_ALL, PlatformType.MAC_OS_ALL])])
   fun invalidation() {
     val testDirectory = Path.of(project.basePath!!, "TypeProviderLibrary", "Test")
 
@@ -68,9 +67,7 @@ class TypeProvidersCacheTest : BaseTypeProvidersTest() {
 
       testDirectory.deleteRecursivelySafe()
       flushFileChanges(project!!)
-
-      typeWithLatency("//")
-      waitForNextDaemon()
+      waitForNextDaemon(Duration.ofSeconds(3))
 
       executeWithGold(Path.of(testGoldFile.pathString + "_before")) {
         dumpTypeProviders(it)
@@ -78,9 +75,7 @@ class TypeProvidersCacheTest : BaseTypeProvidersTest() {
 
       testDirectory.createDirectory()
       flushFileChanges(project!!)
-
-      typeWithLatency(" ")
-      waitForNextDaemon()
+      waitForNextDaemon(Duration.ofSeconds(3))
 
       executeWithGold(Path.of(testGoldFile.pathString + "_after")) {
         dumpTypeProviders(it)

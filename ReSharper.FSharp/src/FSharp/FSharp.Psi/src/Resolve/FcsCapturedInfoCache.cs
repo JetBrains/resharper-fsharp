@@ -14,6 +14,7 @@ using JetBrains.Lifetimes;
 using JetBrains.ProjectModel;
 using JetBrains.ReSharper.Plugins.FSharp.Checker;
 using JetBrains.ReSharper.Plugins.FSharp.ProjectModel.Scripts;
+using JetBrains.ReSharper.Plugins.FSharp.Shim.TypeProviders;
 using JetBrains.ReSharper.Psi;
 using JetBrains.ReSharper.Psi.Caches;
 using JetBrains.ReSharper.Psi.Files.SandboxFiles;
@@ -32,6 +33,8 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
     private readonly FSharpScriptPsiModulesProvider myScriptPsiModulesProvider;
     private readonly IShellLocks myLocks;
 
+    protected union PsiEntity(IPsiModule, IPsiSourceFile);
+
     private readonly LazyForkedCopyOnWriteContentModelData<State> myState = new
     (
       factory: static () => new State(),
@@ -49,7 +52,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
       public readonly Dictionary<FcsProjectKey, FcsModuleCapturedInfo> ModuleCaches = new();
       public readonly Dictionary<IPsiModule, FcsModuleCapturedInfo> ScriptCaches = new();
       public readonly OneToSetMap<FcsProjectKey, FcsProjectKey> ReferencingModules = new();
-      public readonly SynchronizedSet<IPsiSourceFile> DirtyFiles = [];
+      public readonly SynchronizedSet<PsiEntity> DirtyPsi = [];
     }
 
     public IFcsProjectProvider FcsProjectProvider { get; }
@@ -61,12 +64,13 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
       !ContentModelFork.CurrentCapabilities.HasFlag(ContentModelForkCapabilities.WriteOperations);
 
     public FcsCapturedInfoCache(Lifetime lifetime, IFcsProjectProvider fcsProjectProvider,
-      FSharpScriptPsiModulesProvider scriptPsiModulesProvider, IShellLocks locks)
+      FSharpScriptPsiModulesProvider scriptPsiModulesProvider, ITypeProvidersShim typeProvidersShim, IShellLocks locks)
     {
       myScriptPsiModulesProvider = scriptPsiModulesProvider;
       myLocks = locks;
       FcsProjectProvider = fcsProjectProvider;
 
+      typeProvidersShim.TypeProviderInvalidated.Advise(lifetime, MarkAsDirty);
       fcsProjectProvider.ProjectRemoved.Advise(lifetime, RemoveProject);
       scriptPsiModulesProvider.ModuleInvalidated.Advise(lifetime,
         x => InvalidateScript(x.PsiModule, x.IsRemoved, myState.ValueForWrite));
@@ -171,7 +175,15 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
     {
       myLocks.AssertWriteAccessAllowed();
 
-      myState.ValueForWrite.DirtyFiles.Add(sourceFile);
+      myState.ValueForWrite.DirtyPsi.Add(sourceFile);
+    }
+
+    public void MarkAsDirty(IEnumerable<IPsiModule> modules)
+    {
+      myLocks.AssertWriteAccessAllowed();
+
+      foreach (var module in modules) 
+        myState.ValueForWrite.DirtyPsi.Add(module);
     }
 
     public void Invalidate(IEnumerable<IPsiSourceFile> sourceFiles)
@@ -181,6 +193,25 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
 
       foreach (var sourceFile in sourceFiles)
         InvalidateChangedFile(sourceFile, state);
+    }
+
+    private void InvalidateChangedModule(IPsiModule module, State state)
+    {
+      if (!module.IsValid())
+        return;
+
+      if (module is FSharpScriptPsiModule scriptPsiModule)
+      {
+        InvalidateScript(scriptPsiModule, false, state);
+        return;
+      }
+
+      var projectKey = FcsProjectKey.Create(module);
+      
+      if (state.ModuleCaches.TryGetValue(projectKey, out var moduleCache)) 
+        moduleCache.Invalidate();
+
+      InvalidateReferencingModules(projectKey, state);
     }
 
     private void InvalidateChangedFile(IPsiSourceFile sourceFile, State state)
@@ -213,7 +244,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
     {
       myLocks.AssertReadAccessAllowed();
 
-      return !myState.ValueForRead.DirtyFiles.Contains(sourceFile);
+      return !myState.ValueForRead.DirtyPsi.Contains(sourceFile);
     }
 
     public object Build(IPsiSourceFile sourceFile, bool isStartup) => null;
@@ -252,7 +283,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
 
     public void SyncUpdate(bool underTransaction)
     {
-      if (myState.ValueForRead.DirtyFiles.IsEmpty())
+      if (myState.ValueForRead.DirtyPsi.IsEmpty())
         return;
 
       var state = IsReadonlyFork ? myState.ValueForRead : myState.ValueForWrite;
@@ -261,14 +292,17 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
 
       if (state.ModuleCaches.IsEmpty() && state.ScriptCaches.IsEmpty())
       {
-        state.DirtyFiles.Clear();
+        state.DirtyPsi.Clear();
         return;
       }
 
-      foreach (var sourceFile in state.DirtyFiles)
-        InvalidateChangedFile(sourceFile, state);
+      foreach (var psi in state.DirtyPsi)
+      {
+        if (psi is IPsiModule module) InvalidateChangedModule(module, state);
+        if (psi is IPsiSourceFile file) InvalidateChangedFile(file, state);
+      }
 
-      state.DirtyFiles.Clear();
+      state.DirtyPsi.Clear();
     }
 
     public void Dump(TextWriter writer, IPsiSourceFile sourceFile)
@@ -280,7 +314,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Resolve
       get
       {
         myLocks.AssertReadAccessAllowed();
-        return !myState.ValueForRead.DirtyFiles.IsEmpty();
+        return !myState.ValueForRead.DirtyPsi.IsEmpty();
       }
     }
 

@@ -10,10 +10,13 @@ open JetBrains
 open JetBrains.Application.Environment
 open JetBrains.Application.Environment.Helpers
 open JetBrains.Application.Parts
+open JetBrains.Application.Threading
+open JetBrains.DataFlow
 open JetBrains.Diagnostics
 open JetBrains.Lifetimes
 open JetBrains.ProjectModel
 open JetBrains.ProjectModel.Build
+open JetBrains.ReSharper.Feature.Services.Daemon
 open JetBrains.ReSharper.Plugins.FSharp
 open JetBrains.ReSharper.Plugins.FSharp.Checker
 open JetBrains.ReSharper.Plugins.FSharp.ProjectModel.Scripts
@@ -21,6 +24,9 @@ open JetBrains.ReSharper.Plugins.FSharp.Settings
 open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
 open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Exceptions
 open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Models
+open JetBrains.ReSharper.Psi.Files
+open JetBrains.ReSharper.Psi.Modules
+open JetBrains.ReSharper.Resources.Shell
 open JetBrains.Rider.Backend.Env
 
 type ITypeProvidersShim =
@@ -30,6 +36,7 @@ type ITypeProvidersShim =
     abstract HasGenerativeTypeProviders: project: IProject -> bool
     abstract DumpTypeProvidersProcess: unit -> string
     abstract SolutionTypeProvidersClient: ITypeProvidersClient
+    abstract TypeProviderInvalidated: ISignal<IPsiModule seq>
 
 
 [<SolutionComponent(InstantiationEx.LegacyDefault)>]
@@ -47,6 +54,19 @@ type TypeProvidersShim(solution: ISolution, toolset: ISolutionToolset,
     let outOfProcessHosting = lazy experimentalFeatures.OutOfProcessTypeProviders.Value
     let analyzeGenerativeTypeProvidersInMemory = lazy experimentalFeatures.GenerativeTypeProvidersInMemoryAnalysis.Value
     let clients = ConcurrentDictionary<TypeProvidersHostingScope, ITypeProvidersClient Lazy>()
+    let typeProviderInvalidated = new Signal<IPsiModule seq>("TypeProviderInvalidated")
+
+    let invalidate (typeProvider: IProxyTypeProvider) =
+        use _ = WriteLockCookie.Create()
+
+        typeProviderInvalidated.Fire(typeProvider.PsiModules)
+        solution.GetComponent<IPsiFiles>().IncrementModificationTimestamp(null)
+        solution.GetComponent<IDaemon>().Invalidate($"F# type provider was invalidated ({typeProvider.GetDisplayName(false)})")
+
+    let queueInvalidation (typeProvider: IProxyTypeProvider) =
+        if typeProvider.PsiModules.Length = 0 then () else
+
+        solution.Locks.ExecuteOrQueueEx(lifetime, "F# type provider invalidation", fun () -> invalidate typeProvider)
 
     let getSolutionTypeProvidersClient () =
         let client = clients.GetValueSafe(TypeProvidersHostingScope.Solution)
@@ -87,9 +107,10 @@ type TypeProvidersShim(solution: ISolution, toolset: ISolutionToolset,
                 match scope with
                 | Solution ->
                     SolutionTypeProvidersClient(clientLifetimeDef, connection, fcsProjectProvider, outputAssemblies,
-                                                analyzeGenerativeTypeProvidersInMemory.Value) :> _
+                                                queueInvalidation, analyzeGenerativeTypeProvidersInMemory.Value) :> _
                 | Scripts ->
-                    ScriptTypeProvidersClient(clientLifetimeDef, connection, scriptPsiModulesProvider) :> _
+                    ScriptTypeProvidersClient(clientLifetimeDef, connection, scriptPsiModulesProvider,
+                                              queueInvalidation) :> _
 
         let client = clients.GetOrAdd(scope, client)
         client.Value
@@ -156,6 +177,7 @@ type TypeProvidersShim(solution: ISolution, toolset: ISolutionToolset,
             |> String.concat "\n\n-----------------------------------------------------\n\n"
 
         member this.SolutionTypeProvidersClient = getSolutionTypeProvidersClient ()
+        member this.TypeProviderInvalidated = typeProviderInvalidated
 
         member this.HasGenerativeTypeProviders(project) =
             let client = getSolutionTypeProvidersClient ()
