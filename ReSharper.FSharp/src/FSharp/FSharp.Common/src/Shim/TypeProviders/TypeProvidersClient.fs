@@ -19,6 +19,7 @@ open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Exceptions
 open JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Models
 open JetBrains.ReSharper.Plugins.FSharp.Util.TypeProvidersProtocolConverter
 open JetBrains.Rd.Tasks
+open JetBrains.ReSharper.Psi.Modules
 open JetBrains.Rider.FSharp.TypeProviders.Protocol.Client
 open JetBrains.Util.Concurrency
 
@@ -95,6 +96,7 @@ type ITypeProvidersClient =
 
 [<AbstractClass>]
 type internal TypeProvidersClientBase(lifetimeDef: LifetimeDefinition, connection: TypeProvidersConnection,
+                                      onTypeProviderInvalidated: IProxyTypeProvider -> unit,
                                       enableGenerativeTypeProvidersInMemoryAnalysis) =
     let protocol = connection.ProtocolModel.RdTypeProviderProcessModel
     let lifetime = connection.Lifetime
@@ -121,7 +123,7 @@ type internal TypeProvidersClientBase(lifetimeDef: LifetimeDefinition, connectio
 
     member this.Lifetime = lifetime
     member this.DisposeTypeProviders(path: string) = disposeTypeProviders path
-    abstract member CreateTypeProviders: RdTypeProvider[] * TypeProvidersContext * ResolutionEnvironment -> IProxyTypeProvider list
+    abstract member CreateTypeProviders: RdTypeProvider[] * TypeProvidersContext * ResolutionEnvironment * m: range -> IProxyTypeProvider list
     abstract member Scope: TypeProvidersHostingScope
 
     interface ITypeProvidersClient with
@@ -145,7 +147,8 @@ type internal TypeProvidersClientBase(lifetimeDef: LifetimeDefinition, connectio
                             isInvalidationSupported, isInteractive, systemRuntimeAssemblyVersion.ToString(),
                             compilerToolsPath |> Array.ofList, fakeTcImports, envPath), RpcTimeouts.Maximal)
 
-                    [ for tp in x.CreateTypeProviders(result.TypeProviders, tpContext, resolutionEnvironment) ->
+                    [ for tp in x.CreateTypeProviders(result.TypeProviders, tpContext, resolutionEnvironment, m) ->
+                         tp.Invalidated.Add(onTypeProviderInvalidated)
                          typeProviders.Add(envPath, tp)
                          tp :> ITypeProvider
 
@@ -181,8 +184,10 @@ type internal SolutionTypeProvidersClient(lifetimeDef: LifetimeDefinition,
                                           connection: TypeProvidersConnection,
                                           fcsProjectProvider: IFcsProjectProvider,
                                           outputAssemblies: OutputAssemblies,
+                                          onTypeProviderInvalidated: IProxyTypeProvider -> unit,
                                           enableGenerativeTypeProvidersInMemoryAnalysis) as this =
-    inherit TypeProvidersClientBase(lifetimeDef, connection, enableGenerativeTypeProvidersInMemoryAnalysis)
+    inherit TypeProvidersClientBase(lifetimeDef, connection, onTypeProviderInvalidated,
+                                    enableGenerativeTypeProvidersInMemoryAnalysis)
 
     let lock = SpinWaitLockRef()
     let projectsWithGenerativeProviders = HashSet<string>()
@@ -206,13 +211,17 @@ type internal SolutionTypeProvidersClient(lifetimeDef: LifetimeDefinition,
 
     override this.Scope = TypeProvidersHostingScope.Solution
 
-    override this.CreateTypeProviders(tps, context, resolutionEnv) =
-        let psiModule =
-            resolutionEnv.OutputFile
-            |> Option.bind (fun file -> fcsProjectProvider.GetPsiModule(VirtualFileSystemPath.Parse(file, InteractionContext.SolutionContext)))
-            |> Option.toObj
+    override this.CreateTypeProviders(tps, context, resolutionEnv, _) =
+        let psiModules =
+            let psiModule =
+                resolutionEnv.OutputFile
+                |> Option.bind (fun file -> fcsProjectProvider.GetPsiModule(VirtualFileSystemPath.Parse(file, InteractionContext.SolutionContext)))
 
-        let typeProviders = [ for tp in tps -> new ProxyTypeProvider(tp, context, psiModule) :> IProxyTypeProvider ]
+            [| match psiModule with
+               | Some psiModule -> psiModule
+               | _ -> () |]
+
+        let typeProviders = [ for tp in tps -> new ProxyTypeProvider(tp, context, psiModules) :> IProxyTypeProvider ]
         match resolutionEnv.OutputFile with
         | None -> ()
         | Some outputFile ->
@@ -227,8 +236,9 @@ type internal SolutionTypeProvidersClient(lifetimeDef: LifetimeDefinition,
 
 
 type internal ScriptTypeProvidersClient(lifetimeDef: LifetimeDefinition, connection: TypeProvidersConnection,
-                                        scriptPsiModulesProvider: FSharpScriptPsiModulesProvider) as this =
-    inherit TypeProvidersClientBase(lifetimeDef, connection, false)
+                                        scriptPsiModulesProvider: FSharpScriptPsiModulesProvider,
+                                        onTypeProviderInvalidated: IProxyTypeProvider -> unit) as this =
+    inherit TypeProvidersClientBase(lifetimeDef, connection, onTypeProviderInvalidated, false)
 
     do
         scriptPsiModulesProvider.ModuleInvalidated.Advise(this.Lifetime,
@@ -236,5 +246,11 @@ type internal ScriptTypeProvidersClient(lifetimeDef: LifetimeDefinition, connect
 
     override this.Scope = TypeProvidersHostingScope.Scripts
 
-    override this.CreateTypeProviders(tps, context, _) =
-        [ for tp in tps -> new ProxyTypeProvider(tp, context, null) ]
+    override this.CreateTypeProviders(tps, context, _, m) =
+        let psiModules =
+            VirtualFileSystemPath.Parse(m.FileName, InteractionContext.SolutionContext)
+            |> scriptPsiModulesProvider.GetPsiModulesForPath
+            |> Seq.map (fun psiModule -> psiModule :> IPsiModule)
+            |> Seq.toArray
+
+        [ for tp in tps -> new ProxyTypeProvider(tp, context, psiModules) ]

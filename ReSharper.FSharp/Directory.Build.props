@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <CSharpLanguageVersion>14</CSharpLanguageVersion>
+    <CSharpLanguageVersion>preview</CSharpLanguageVersion>
   </PropertyGroup>
 
   <ItemGroup>

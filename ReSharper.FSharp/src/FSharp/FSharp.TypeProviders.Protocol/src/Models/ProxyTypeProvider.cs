@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using System.Reflection;
-using JetBrains.Annotations;
 using JetBrains.Rd.Tasks;
 using JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Cache;
 using JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Exceptions;
@@ -27,10 +26,9 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Models
     public RdProvidedEntityType EntityType => RdProvidedEntityType.TypeProvider;
     public RdCustomAttributeData[] Attributes => EmptyArray<RdCustomAttributeData>.Instance;
 
-    public ProxyTypeProvider(RdTypeProvider rdTypeProvider, TypeProvidersContext typeProvidersContext,
-      [CanBeNull] IPsiModule module)
+    public ProxyTypeProvider(RdTypeProvider rdTypeProvider, TypeProvidersContext typeProvidersContext, IPsiModule[] modules)
     {
-      PsiModule = module;
+      PsiModules = modules;
       myRdTypeProvider = rdTypeProvider;
       myTypeProvidersContext = typeProvidersContext;
 
@@ -46,6 +44,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Models
     {
       DisposeProxy();
       Invalidate?.Invoke(this, EventArgs.Empty);
+      Invalidated?.Invoke(this, this);
     }
 
     public bool IsGenerative
@@ -90,7 +89,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Models
       };
 
     public string GetDisplayName(bool fullName) => fullName ? myRdTypeProvider.FullName : myRdTypeProvider.Name;
-    public IPsiModule PsiModule { get; }
+    public IPsiModule[] PsiModules { get; }
 
     public void Dispose()
     {
@@ -108,6 +107,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Models
 
     public event EventHandler ContainsGenerativeTypes;
     public event EventHandler Invalidate;
+    public event EventHandler<IProxyTypeProvider> Invalidated;
     public event EventHandler Disposed;
     private bool myIsGenerative;
     private bool myIsDisposed;

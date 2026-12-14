@@ -45,7 +45,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Cache
     {
       Invalidate();
 
-      var module = type.TypeProvider.PsiModule.NotNull().GetPersistentID();
+      var module = type.TypeProvider.ProjectPsiModule.NotNull().GetPersistentID();
       if (!myCache.TryGetValue(module, out var moduleTypes))
       {
         moduleTypes = new ConcurrentDictionary<string, ProxyProvidedTypeWithContext>();
@@ -71,11 +71,12 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol.Cache
     public void Remove(IProxyTypeProvider typeProvider)
     {
       Invalidate();
-      var (module, tpId) = (typeProvider.PsiModule.NotNull(), typeProvider.EntityId);
-      if (myCache.TryGetValue(module.GetPersistentID(), out var typesGroup))
+      var (module, tpId) = (typeProvider.ProjectPsiModule.NotNull(), typeProvider.EntityId);
+      var persistentID = module.GetPersistentID();
+      if (myCache.TryGetValue(persistentID, out var typesGroup))
       {
         typesGroup.RemoveAll(t => t.Value.TypeProvider.EntityId == tpId);
-        if (typesGroup.Count == 0) myCache.TryRemove(module.GetPersistentID(), out _);
+        if (typesGroup.Count == 0) myCache.TryRemove(persistentID, out _);
       }
     }
 

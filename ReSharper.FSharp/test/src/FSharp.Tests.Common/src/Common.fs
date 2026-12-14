@@ -321,8 +321,8 @@ type AssertCorrectTreeStructureAttribute() =
 
 [<SolutionComponent(InstantiationEx.LegacyDefault)>]
 [<ZoneMarker(typeof<ITestFSharpPluginZone>)>]
-type TestFcsCapturedInfoCache(lifetime, fcsProjectProvider, scriptModuleProvider, locks) =
-    inherit FcsCapturedInfoCache(lifetime, fcsProjectProvider, scriptModuleProvider, locks)
+type TestFcsCapturedInfoCache(lifetime, fcsProjectProvider, scriptModuleProvider, typeProvidersShim, locks) =
+    inherit FcsCapturedInfoCache(lifetime, fcsProjectProvider, scriptModuleProvider, typeProvidersShim, locks)
 
     override x.Invalidate(_, state) =
         state.ModuleCaches.Clear()
