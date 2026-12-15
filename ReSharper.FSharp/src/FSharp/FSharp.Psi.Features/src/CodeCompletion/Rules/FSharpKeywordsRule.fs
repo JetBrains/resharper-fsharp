@@ -68,7 +68,7 @@ type FSharpKeywordLookupItem(keyword, description: string) =
     inherit FSharpKeywordLookupItemBase(keyword, KeywordSuffix.None)
 
     member val IsReparseContextAware = false with get, set
-    
+
     interface IDescriptionProvidingLookupItem with
         member x.GetDescription() = RichTextBlock(description)
 
@@ -315,10 +315,10 @@ type FSharpKeywordsRule() =
                                   "#else"
                                   "#endif" |] |]
 
-    let scriptKeywords =
-        [| "__SOURCE_DIRECTORY__"
-           "__SOURCE_FILE__"
-           "__LINE__" |]
+    let stringKeywords =
+        [| "__SOURCE_DIRECTORY__", tryGetDirectoryFullPath
+           "__SOURCE_FILE__", tryGetSourceFileName
+           "__LINE__", getLineNumberString |]
 
     override x.IsAvailable _ = true
     override x.GetDefaultRanges(context) = context.Ranges
@@ -378,9 +378,10 @@ type FSharpKeywordsRule() =
         add false FSharpKeywordsProvider.alwaysSuggestedKeywords
         add true (FSharpKeywordsProvider.suggestKeywords context)
 
-        if context.BasicContext.File.GetSourceFile().LanguageType.Is<FSharpScriptProjectFileType>() then
-            for keyword in scriptKeywords do
-                let item = FSharpKeywordLookupItem(keyword, "")
+        if not (context.BasicContext.File.IsFSharpSigFile()) then
+            for keyword, getDescription in stringKeywords do
+                let description = getDescription context.TokenAtCaret |> Option.defaultValue ""
+                let item = FSharpKeywordLookupItem(keyword, description)
                 item.InitializeRanges(context.Ranges, context.BasicContext)
                 collector.Add(item)
 

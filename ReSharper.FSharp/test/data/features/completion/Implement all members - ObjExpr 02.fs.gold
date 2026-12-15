@@ -1,4 +1,7 @@
 ﻿
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 abstract
 and
 as

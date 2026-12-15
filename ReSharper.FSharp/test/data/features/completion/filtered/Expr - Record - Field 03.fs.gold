@@ -1,6 +1,6 @@
 ﻿Completion: Basic
 Prefix: "F"
-Count: 337
+Count: 338
 Focus: Soft
 Rules: [\w] => add_to_prefix
 Range: "F♦ }"
@@ -17,11 +17,13 @@ F̣4                          int
 F̣Sharp
                             [Methods, Keywords]
 f̣alse
-                            [FromLightEvaluation^, Keywords]
+                            [Keywords]
 f̣inally
 f̣or
 f̣un
 f̣unction
+                            [FromLightEvaluation^]
+__SOURCE_F̣ILE__
                             [PrefixMatch, TypesAndNamespaces, NotImportedType, FromFullEvaluation]
 F̣ILETIME |(in System.Runtime.InteropServices.ComTypes)
 F̣ORMATETC |(in System.Runtime.InteropServices.ComTypes)
@@ -33,7 +35,7 @@ F̣UNCDESC |(in System.Runtime.InteropServices.ComTypes)
 F̣UNCFLAGS |(in System.Runtime.InteropServices.ComTypes)
 F̣UNCKIND |(in System.Runtime.InteropServices.ComTypes)
 F̣ieldAccessException |(in System)
-.. +327 more items ..
+.. +328 more items ..
 
 ##### ALPHABETIC SORT #####
 
@@ -43,6 +45,7 @@ F̣3                          int
                             [Light, Generic]
 F̣4                          int
 F̣Sharp
+__SOURCE_F̣ILE__
 f̣alse
 f̣inally
 f̣or
@@ -59,4 +62,4 @@ AssemblyF̣ileHandleCollection |(in System.Reflection.Metadata)
 AssemblyF̣ileVersionAttribute |(in System.Reflection)
 AssemblyF̣lags |(in System.Reflection)
 AssemblyF̣lagsAttribute |(in System.Reflection)
-.. +327 more items ..
+.. +328 more items ..

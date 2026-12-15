@@ -3700,6 +3700,9 @@ ZipArchiveEntry (in System.IO.Compression)
 ZipArchiveMode (in System.IO.Compression)
 ZipFile (in System.IO.Compression)
 ZipFileExtensions (in System.IO.Compression)
+__LINE__
+__SOURCE_DIRECTORY__
+__SOURCE_FILE__
 a
 abs
 acos
