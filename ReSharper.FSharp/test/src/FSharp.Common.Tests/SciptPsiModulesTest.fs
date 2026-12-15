@@ -92,8 +92,8 @@ type MyTestSolutionToolset(lifetime: Lifetime, dotNetCoreInstallationsDetector: 
     interface ISolutionToolset with
         member x.GetRuntimeAndToolset() =
           let toolset = base.GetRuntimeAndToolset()
-          RuntimeAndToolset(toolset.MonoRuntime, toolset.DotNetCoreToolset, buildTool, toolset.NonNativeX86DotNetCoreToolset, toolset.NonNativeX64DotNetCoreToolset)
-          
+          RuntimeAndToolset(null, toolset.DotNetCoreToolset, buildTool, toolset.NonNativeX86DotNetCoreToolset, toolset.NonNativeX64DotNetCoreToolset)
+
         member x.GetRuntimeAndToolsetAsync() = ValueTask<RuntimeAndToolset>(x.GetRuntimeAndToolset())
         member x.Changed = changed :> _
 

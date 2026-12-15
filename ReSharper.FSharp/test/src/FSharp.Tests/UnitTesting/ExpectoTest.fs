@@ -839,7 +839,7 @@ type ExpectoTestRunnerTest() =
         x.DoRunAfterAbortedRunTest("Parallel", "Parallel.first", "Parallel.second", "All.Parser")
 
 
-[<FSharpNetFramework46Test; EnsureUnitTestRepositoryIsEmpty>]
+[<FSharpNetFramework46Test; EnsureUnitTestRepositoryIsEmpty; WindowsOnlyTest>]
 type ExpectoNetFrameworkTestRunnerTest() =
     inherit ExpectoTestRunnerTestBase(TestTargetFramework.NetFramework472, ".exe")
 
