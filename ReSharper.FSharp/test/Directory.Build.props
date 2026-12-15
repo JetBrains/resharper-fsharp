@@ -2,5 +2,8 @@
     <PropertyGroup>
         <PackageLockFilePath>$(MSBuildThisFileDirectory)\src\PackagesLock.targets</PackageLockFilePath>
     </PropertyGroup>
+    <PropertyGroup Condition="'$(InternalBuild)' == 'True'">
+        <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    </PropertyGroup>
     <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 </Project>
