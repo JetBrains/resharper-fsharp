@@ -459,7 +459,7 @@ type FSharpTypingAssist(lifetime, dependencies) as this =
         let lineStartOffset = document.GetLineStartOffset(line)
         tryFindContinuedLine line lineStartOffset (lexer.TokenType == FSharpTokenType.LPAREN)
 
-    let insertNewLineAt textControl indent trimAfterCaret =
+    let insertNewLineAt (textControl: ITextControl) indent trimAfterCaret =
         use command = this.CommandProcessor.UsingCommand("New Line")
         let insertPos = trimTrailingSpaces textControl trimAfterCaret
         let text = this.GetNewLineText(textControl) + String(' ', indent)
