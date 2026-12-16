@@ -1,4 +1,4 @@
-using JetBrains.Metadata.Reader.API;
+using JetBrains.Metadata.Access;
 using JetBrains.ReSharper.Plugins.FSharp.Metadata;
 using JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Cache2.Compiled;
 using JetBrains.ReSharper.Psi.Impl.Reflection2;
@@ -21,13 +21,13 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
       public FSharpMetadata Metadata { get; } = metadata;
 
       public override CompiledTypeElement Create(ICompiledEntity parent, IReflectionBuilder builder,
-        IMetadataTypeInfo info)
+        in MetadataTypeDefinition typeDefinition)
       {
-        if (Metadata.EntitiesByName.TryGetValue(info.FullyQualifiedName, out var entity) &&
+        if (Metadata.EntitiesByName.TryGetValue(typeDefinition.GetFullyQualifiedName(), out var entity) &&
             entity.Representation is FSharpCompiledTypeRepresentation.Module moduleRepresentation)
-          return new FSharpCompiledModule(moduleRepresentation, entity, parent, builder, info);
+          return new FSharpCompiledModule(moduleRepresentation, entity, parent, builder, typeDefinition);
 
-        return new FSharpCompiledClass(entity, parent, builder, info);
+        return new FSharpCompiledClass(entity, parent, builder, typeDefinition);
       }
     }
 
@@ -35,10 +35,10 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
     {
       public FSharpMetadata Metadata { get; } = metadata;
 
-      public override CompiledTypeElement Create(ICompiledEntity parent, IReflectionBuilder builder, IMetadataTypeInfo info)
+      public override CompiledTypeElement Create(ICompiledEntity parent, IReflectionBuilder builder, in MetadataTypeDefinition typeDefinition)
       {
-        Metadata.EntitiesByName.TryGetValue(info.FullyQualifiedName, out var entity);
-        return new FSharpCompiledStruct(entity, parent, builder, info);
+        Metadata.EntitiesByName.TryGetValue(typeDefinition.GetFullyQualifiedName(), out var entity);
+        return new FSharpCompiledStruct(entity, parent, builder, typeDefinition);
       }
     }
 
@@ -47,10 +47,10 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
       public FSharpMetadata Metadata { get; } = metadata;
 
       public override CompiledTypeElement Create(ICompiledEntity parent, IReflectionBuilder builder,
-        IMetadataTypeInfo info)
+        in MetadataTypeDefinition typeDefinition)
       {
-        Metadata.EntitiesByName.TryGetValue(info.FullyQualifiedName, out var entity);
-        return new FSharpCompiledInterface(entity, parent, builder, info);
+        Metadata.EntitiesByName.TryGetValue(typeDefinition.GetFullyQualifiedName(), out var entity);
+        return new FSharpCompiledInterface(entity, parent, builder, typeDefinition);
       }
     }
 
@@ -59,10 +59,10 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
       public FSharpMetadata Metadata { get; } = metadata;
 
       public override CompiledTypeElement Create(ICompiledEntity parent, IReflectionBuilder builder,
-        IMetadataTypeInfo info)
+        in MetadataTypeDefinition typeDefinition)
       {
-        Metadata.EntitiesByName.TryGetValue(info.FullyQualifiedName, out var entity);
-        return new FSharpCompiledEnum(entity, parent, builder, info);
+        Metadata.EntitiesByName.TryGetValue(typeDefinition.GetFullyQualifiedName(), out var entity);
+        return new FSharpCompiledEnum(entity, parent, builder, typeDefinition);
       }
     }
 
@@ -70,10 +70,10 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
     {
       public FSharpMetadata Metadata { get; } = metadata;
 
-      public override CompiledTypeElement Create(ICompiledEntity parent, IReflectionBuilder builder, IMetadataTypeInfo info)
+      public override CompiledTypeElement Create(ICompiledEntity parent, IReflectionBuilder builder, in MetadataTypeDefinition typeDefinition)
       {
-        Metadata.EntitiesByName.TryGetValue(info.FullyQualifiedName, out var entity);
-        return new FSharpCompiledDelegate(entity, parent, builder, info);
+        Metadata.EntitiesByName.TryGetValue(typeDefinition.GetFullyQualifiedName(), out var entity);
+        return new FSharpCompiledDelegate(entity, parent, builder, typeDefinition);
       }
     }
   }

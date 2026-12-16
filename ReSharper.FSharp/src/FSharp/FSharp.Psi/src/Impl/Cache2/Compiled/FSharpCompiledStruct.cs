@@ -1,3 +1,4 @@
+using JetBrains.Metadata.Access;
 using JetBrains.Annotations;
 using JetBrains.Metadata.Reader.API;
 using JetBrains.ReSharper.Plugins.FSharp.Metadata;
@@ -17,7 +18,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Cache2.Compiled
     public ICacheTrieNode AlternativeNameTrieNode { get; set; }
 
     public FSharpCompiledStruct([CanBeNull] FSharpMetadataEntity entity, [NotNull] ICompiledEntity parent,
-      [NotNull] IReflectionBuilder builder, [NotNull] IMetadataTypeInfo info) : base(parent, builder, info)
+      [NotNull] IReflectionBuilder builder, MetadataTypeDefinition typeDefinition) : base(parent, builder, typeDefinition)
     {
       FSharpName = FSharpMetadataEntityModule.getCompiledModuleDeclaredName(entity);
       Representation = FSharpMetadataEntityModule.getRepresentation(entity);

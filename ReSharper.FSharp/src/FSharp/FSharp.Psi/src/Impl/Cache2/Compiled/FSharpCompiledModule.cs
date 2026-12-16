@@ -1,3 +1,4 @@
+using JetBrains.Metadata.Access;
 using System.Collections.Generic;
 using System.Linq;
 using FSharp.Compiler.Syntax;
@@ -28,9 +29,9 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Cache2.Compiled
 
     public FSharpCompiledModule([NotNull] FSharpCompiledTypeRepresentation.Module repr,
       [NotNull] FSharpMetadataEntity entity, [NotNull] ICompiledEntity parent,
-      [NotNull] IReflectionBuilder builder, [NotNull] IMetadataTypeInfo info) : base(entity, parent, builder, info)
+      [NotNull] IReflectionBuilder builder, MetadataTypeDefinition typeDefinition) : base(entity, parent, builder, typeDefinition)
     {
-      AccessKind = GetModuleMembersAccessKind(info);
+      AccessKind = GetModuleMembersAccessKind(typeDefinition);
 
       var valueNames = new LocalList<string>();
       var functionNames = new LocalList<string>();
@@ -140,12 +141,15 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Cache2.Compiled
     public ITypeElement AssociatedTypeElement => TryGetAssociatedTypeElement(); // todo: cache
     public string QualifiedSourceName => this.GetQualifiedName();
 
-    private static ModuleMembersAccessKind GetModuleMembersAccessKind(IMetadataTypeInfo info)
+    private static readonly Utf8TypeName ourAutoOpenAttributeName = Utf8TypeName.FromClrTypeName(FSharpPredefinedType.AutoOpenAttrTypeName);
+    private static readonly Utf8TypeName ourRequireQualifiedAccessAttributeName = Utf8TypeName.FromClrTypeName(FSharpPredefinedType.RequireQualifiedAccessAttrTypeName);
+
+    private static ModuleMembersAccessKind GetModuleMembersAccessKind(in MetadataTypeDefinition typeDefinition)
     {
-      if (info.HasCustomAttribute(FSharpPredefinedType.AutoOpenAttrTypeName.FullName))
+      if (typeDefinition.HasCustomAttribute(ourAutoOpenAttributeName))
         return ModuleMembersAccessKind.AutoOpen;
 
-      if (info.HasCustomAttribute(FSharpPredefinedType.RequireQualifiedAccessAttrTypeName.FullName))
+      if (typeDefinition.HasCustomAttribute(ourRequireQualifiedAccessAttributeName))
         return ModuleMembersAccessKind.RequiresQualifiedAccess;
 
       return ModuleMembersAccessKind.Normal;
