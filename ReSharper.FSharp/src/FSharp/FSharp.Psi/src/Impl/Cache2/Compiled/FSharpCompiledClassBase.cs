@@ -1,5 +1,5 @@
 using JetBrains.Annotations;
-using JetBrains.Metadata.Reader.API;
+using JetBrains.Metadata.Access;
 using JetBrains.ReSharper.Plugins.FSharp.Metadata;
 using JetBrains.ReSharper.Psi;
 using JetBrains.ReSharper.Psi.Caches.SymbolCache;
@@ -12,8 +12,8 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Impl.Cache2.Compiled
     [CanBeNull] FSharpMetadataEntity entity,
     [NotNull] ICompiledEntity parent,
     [NotNull] IReflectionBuilder builder,
-    [NotNull] IMetadataTypeInfo info)
-    : Class(parent, builder, info), IFSharpCompiledTypeElement
+    MetadataTypeDefinition typeDefinition)
+    : Class(parent, builder, typeDefinition), IFSharpCompiledTypeElement
   {
     [NotNull] private FSharpDeclaredName FSharpName { get; } = FSharpMetadataEntityModule.getCompiledModuleDeclaredName(entity);
     public FSharpCompiledTypeRepresentation Representation { get; } = FSharpMetadataEntityModule.getRepresentation(entity);
