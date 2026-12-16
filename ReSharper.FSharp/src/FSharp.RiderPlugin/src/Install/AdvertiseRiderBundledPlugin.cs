@@ -15,23 +15,19 @@ public static class AdvertiseRiderBundledPlugin
       new RiderBundledProductArtifact(
         FSharpInRiderProduct.ProductTechnicalName,
         FSharpInRiderProduct.ThisSubplatformName,
-        RiderLocations.DotFilesFolder,
-        allowCommonPluginFiles: false),
+        RiderLocations.DotFilesFolder),
       new RiderBundledProductArtifact(
         FSharpInRiderProduct.Debugger.ProductTechnicalName,
         FSharpInRiderProduct.Debugger.DebuggerSubplatformName,
-        FSharpInRiderProduct.Debugger.DebuggerFolder,
-        allowCommonPluginFiles: false),
+        FSharpInRiderProduct.Debugger.DebuggerFolder),
       new RiderBundledProductArtifact(
         FSharpInRiderProduct.Fantomas.ProductTechnicalName,
         FSharpInRiderProduct.Fantomas.FantomasSubplatformName,
-        FSharpInRiderProduct.Fantomas.FantomasFolder,
-        allowCommonPluginFiles: false),
+        FSharpInRiderProduct.Fantomas.FantomasFolder),
       new RiderBundledProductArtifact(
         FSharpInRiderProduct.TypeProviders.ProductTechnicalName,
         FSharpInRiderProduct.TypeProviders.TypeProvidersSubplatformName,
-        FSharpInRiderProduct.TypeProviders.TypeProvidersFolder,
-        allowCommonPluginFiles: false)
+        FSharpInRiderProduct.TypeProviders.TypeProvidersFolder)
     };
   }
 }
