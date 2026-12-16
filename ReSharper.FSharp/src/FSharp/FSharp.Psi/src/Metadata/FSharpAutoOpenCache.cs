@@ -6,6 +6,7 @@ using JetBrains.Application.ContentModel;
 using JetBrains.Application.Parts;
 using JetBrains.Application.Progress;
 using JetBrains.Diagnostics;
+using JetBrains.Metadata.Access;
 using JetBrains.Metadata.Reader.API;
 using JetBrains.ReSharper.Plugins.FSharp.Psi.Impl;
 using JetBrains.ReSharper.Plugins.FSharp.Util;
@@ -21,6 +22,8 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
   [PsiComponent(Instantiation.DemandAnyThreadSafe)]
   public class FSharpAutoOpenCache : IAssemblyCache
   {
+    private static readonly Utf8TypeName ourAutoOpenAttributeName = Utf8TypeName.FromClrTypeName(FSharpPredefinedType.AutoOpenAttrTypeName);
+
     private readonly IPsiAssemblyFileLoader myPsiAssemblyFileLoader;
 
     private readonly Dictionary<IPsiModule, ISet<string>> myAssemblyAutoOpenModules = new();
@@ -196,15 +199,19 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
         modulesNames.Add(moduleName);
       }
 
-      foreach (var typeInfo in metadataAssembly.GetTypes())
-        if (typeInfo.HasCustomAttribute(FSharpPredefinedType.AutoOpenAttrTypeName.FullName))
-        {
-          foreach (var moduleName in GetCompiledImportingParentModuleNames(typeInfo))
-            lock (this)
-              myCompiledModuleToNestedAutoOpenModules.Add(moduleName, typeInfo.FullyQualifiedName);
+      var metadataAccess = metadataAssembly.MetadataAccess;
+      foreach (var typeToken in metadataAccess.GetTypeDefs())
+      {
+        if (!new MetadataTypeDefinition(metadataAccess, typeToken).HasCustomAttribute(ourAutoOpenAttributeName))
+          continue;
 
-          modulesNames.Add(typeInfo.FullyQualifiedName);
-        }
+        var typeInfo = metadataAssembly.GetTypeInfoFromToken(typeToken);
+        foreach (var moduleName in GetCompiledImportingParentModuleNames(typeInfo))
+          lock (this)
+            myCompiledModuleToNestedAutoOpenModules.Add(moduleName, typeInfo.FullyQualifiedName);
+
+        modulesNames.Add(typeInfo.FullyQualifiedName);
+      }
 
       return modulesNames;
     }
@@ -214,8 +221,7 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
     AssemblyCacheBuildParameters IAssemblyCache.GetBuildParameters(IPsiAssembly assembly)
     {
       return new AssemblyCacheBuildParameters(PsiAssemblyLoadOptions.LoadMetadataAssembly
-                                              | PsiAssemblyLoadOptions.LoadMetadataAssemblyReferences
-                                              | PsiAssemblyLoadOptions.LoadMetadataTypes);
+                                              | PsiAssemblyLoadOptions.LoadMetadataAssemblyReferences);
     }
 
     object IAssemblyCache.Build(IPsiAssembly assembly, IMetadataAssembly metadataAssembly, IPsiAssemblyFile assemblyFile, object context)
