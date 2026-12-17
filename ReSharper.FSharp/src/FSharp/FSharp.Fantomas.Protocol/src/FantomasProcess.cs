@@ -21,6 +21,8 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Fantomas.Protocol
     private readonly VirtualFileSystemPath mySpecifiedPath;
     protected override string Name => "Fantomas";
 
+    protected override bool UseSequentialIdentities => true;
+
     protected override RdFantomasModel CreateModel(Lifetime lifetime, IProtocol protocol) => new(lifetime, protocol);
 
     protected override FantomasConnection CreateConnection(Lifetime lifetime,

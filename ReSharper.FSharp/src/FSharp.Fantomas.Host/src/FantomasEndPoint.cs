@@ -15,6 +15,8 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Fantomas.Host
   {
     protected override string ProtocolName => "Fantomas Host";
 
+    protected override bool UseSequentialIdentities => true;
+
     public FantomasEndPoint() : base(FantomasProtocolConstants.PARENT_PROCESS_PID_ENV_VARIABLE)
     {
     }
