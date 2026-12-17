@@ -31,6 +31,8 @@ namespace JetBrains.ReSharper.Plugins.FSharp.TypeProviders.Protocol
 
     protected override string Name => "Out-of-Process TypeProviders";
 
+    protected override bool UseSequentialIdentities => true;
+
     protected override RdFSharpTypeProvidersModel CreateModel(Lifetime lifetime, IProtocol protocol)
     {
       var model = new RdFSharpTypeProvidersModel(lifetime, protocol);
