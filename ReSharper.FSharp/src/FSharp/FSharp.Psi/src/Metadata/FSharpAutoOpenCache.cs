@@ -7,6 +7,7 @@ using JetBrains.Application.Parts;
 using JetBrains.Application.Progress;
 using JetBrains.Diagnostics;
 using JetBrains.Metadata.Access;
+using JetBrains.Metadata.Access.ILReader;
 using JetBrains.Metadata.Reader.API;
 using JetBrains.ReSharper.Plugins.FSharp.Psi.Impl;
 using JetBrains.ReSharper.Plugins.FSharp.Util;
@@ -16,6 +17,7 @@ using JetBrains.ReSharper.Psi.ExtensionsAPI.Caches2;
 using JetBrains.ReSharper.Psi.Impl.Reflection2;
 using JetBrains.ReSharper.Psi.Modules;
 using JetBrains.Util;
+using JetBrains.Util.DataStructures.Collections;
 
 namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
 {
@@ -120,31 +122,6 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
       }
     }
 
-    private IEnumerable<string> GetCompiledImportingParentModuleNames([NotNull] IMetadataTypeInfo typeInfo)
-    {
-      var containingType = typeInfo.DeclaringType;
-      if (containingType == null)
-      {
-        yield return typeInfo.NamespaceName;
-        yield break;
-      }
-
-      while (containingType != null)
-      {
-        yield return containingType.FullyQualifiedName;
-
-        if (containingType.HasCustomAttribute(FSharpPredefinedType.AutoOpenAttrTypeName.FullName))
-        {
-          containingType = containingType.DeclaringType;
-          if (containingType == null)
-            yield return typeInfo.NamespaceName;
-        }
-
-        else
-          break;
-      }
-    }
-
 
     private void AfterTypePartAdded(TypePart addedTypePart)
     {
@@ -187,33 +164,120 @@ namespace JetBrains.ReSharper.Plugins.FSharp.Psi.Metadata
       if (!IsApplicable(metadataAssembly))
         return null;
 
+      using var autoOpenTypes = PooledHashSet<MetadataToken>.GetInstance();
+      var hasAssemblyAttribute = CollectAutoOpenOwners(metadataAssembly, autoOpenTypes);
+
       var modulesNames = new HashSet<string>();
+      if (!hasAssemblyAttribute && autoOpenTypes.Count == 0)
+        return modulesNames;
 
-      var autoOpenAttributes = metadataAssembly.GetCustomAttributes(FSharpPredefinedType.AutoOpenAttrTypeName.FullName);
-      foreach (var autoOpenAttribute in autoOpenAttributes)
+      // Few assemblies have an assembly-level attribute, for example FSharp.Core. The attribute objects decode its argument.
+      if (hasAssemblyAttribute)
       {
-        var args = autoOpenAttribute.ConstructorArguments;
-        if (args.Length != 1 || args[0].Value is not string moduleName)
-          continue;
+        foreach (var autoOpenAttribute in metadataAssembly.GetCustomAttributes(FSharpPredefinedType.AutoOpenAttrTypeName.FullName))
+        {
+          var args = autoOpenAttribute.ConstructorArguments;
+          if (args.Length != 1 || args[0].Value is not string moduleName)
+            continue;
 
-        modulesNames.Add(moduleName);
+          modulesNames.Add(moduleName);
+        }
       }
 
+      // The same string for each type, as the type infos gave before
+      using var typeNames = PooledDictionary<MetadataToken, string>.GetInstance();
+      using var parentModuleNames = PooledList<KeyValuePair<string, string>>.GetInstance();
+
       var metadataAccess = metadataAssembly.MetadataAccess;
-      foreach (var typeToken in metadataAccess.GetTypeDefs())
+      foreach (var typeToken in autoOpenTypes)
       {
-        if (!new MetadataTypeDefinition(metadataAccess, typeToken).HasCustomAttribute(ourAutoOpenAttributeName))
-          continue;
+        var type = new MetadataTypeDefinition(metadataAccess, typeToken);
+        var typeName = GetFullyQualifiedName(type, typeNames);
+        modulesNames.Add(typeName);
 
-        var typeInfo = metadataAssembly.GetTypeInfoFromToken(typeToken);
-        foreach (var moduleName in GetCompiledImportingParentModuleNames(typeInfo))
-          lock (this)
-            myCompiledModuleToNestedAutoOpenModules.Add(moduleName, typeInfo.FullyQualifiedName);
+        AddCompiledImportingParentModuleNames(type, typeName, autoOpenTypes, typeNames, parentModuleNames);
+      }
 
-        modulesNames.Add(typeInfo.FullyQualifiedName);
+      lock (this)
+      {
+        foreach (var parentModuleName in parentModuleNames)
+          myCompiledModuleToNestedAutoOpenModules.Add(parentModuleName.Key, parentModuleName.Value);
       }
 
       return modulesNames;
+    }
+
+    // Collects the TypeDef rows with [AutoOpen], and gives true for an assembly with [AutoOpen]
+    private static bool CollectAutoOpenOwners(IMetadataAssembly metadataAssembly, HashSet<MetadataToken> autoOpenTypes)
+    {
+      var metadataAccess = metadataAssembly.MetadataAccess;
+      if (metadataAccess is not ILReaderMetadataAccess ilReaderMetadataAccess)
+      {
+        // Only Edit and Continue metadata has another access. It does not get to the assembly caches, but the attributes of each owner give the same owners.
+        foreach (var typeToken in metadataAccess.GetTypeDefs())
+        {
+          if (metadataAccess.HasCustomAttribute(typeToken, ourAutoOpenAttributeName))
+            autoOpenTypes.Add(typeToken);
+        }
+
+        return metadataAccess.HasCustomAttribute(metadataAssembly.Token, ourAutoOpenAttributeName);
+      }
+
+      using var autoOpenAttributes = PooledList<MetadataToken>.GetInstance();
+      ilReaderMetadataAccess.CollectCustomAttributes(ourAutoOpenAttributeName, autoOpenAttributes);
+
+      var hasAssemblyAttribute = false;
+      foreach (var autoOpenAttribute in autoOpenAttributes)
+      {
+        var owner = metadataAccess.GetCustomAttributeProperties(autoOpenAttribute).Parent;
+        if (owner.IsTypeDef && metadataAccess.IsInTable(owner))
+          autoOpenTypes.Add(owner);
+        else if (owner == metadataAssembly.Token)
+          hasAssemblyAttribute = true;
+      }
+
+      return hasAssemblyAttribute;
+    }
+
+    private static void AddCompiledImportingParentModuleNames(in MetadataTypeDefinition type, string typeName,
+      HashSet<MetadataToken> autoOpenTypes, Dictionary<MetadataToken, string> typeNames,
+      List<KeyValuePair<string, string>> parentModuleNames)
+    {
+      if (!type.TryGetDeclaringType(out var containingType))
+      {
+        parentModuleNames.Add(new KeyValuePair<string, string>(type.NamespaceName, typeName));
+        return;
+      }
+
+      // An open of the containing module imports an auto-opened module. When the containing module is auto-opened too, an open of its own container imports both.
+      // A cycle of NestedClass rows is not valid. The depth limit stops the walk, as in MetadataTypeDefinition.
+      for (var depth = 0; depth < MetadataTypeDefinition.MaxNestedTypeDepth; depth++)
+      {
+        parentModuleNames.Add(new KeyValuePair<string, string>(GetFullyQualifiedName(containingType, typeNames), typeName));
+
+        if (!autoOpenTypes.Contains(containingType.Token))
+          return;
+
+        if (!containingType.TryGetDeclaringType(out var nextContainingType))
+        {
+          // The outermost type has the namespace of the nested types
+          parentModuleNames.Add(new KeyValuePair<string, string>(containingType.NamespaceName, typeName));
+          return;
+        }
+
+        containingType = nextContainingType;
+      }
+    }
+
+    private static string GetFullyQualifiedName(in MetadataTypeDefinition type, Dictionary<MetadataToken, string> typeNames)
+    {
+      if (!typeNames.TryGetValue(type.Token, out var name))
+      {
+        name = type.GetFullyQualifiedName();
+        typeNames.Add(type.Token, name);
+      }
+
+      return name;
     }
 
     bool IAssemblyCache.IsApplicable(IPsiAssembly assembly) => true;
