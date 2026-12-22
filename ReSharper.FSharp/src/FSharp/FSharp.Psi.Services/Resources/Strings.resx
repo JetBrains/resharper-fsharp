@@ -46,14 +46,8 @@
     <data name="ExtensionAttributeIsRedundantMessage" xml:space="preserve">
         <value>Extension attribute is redundant</value>
     </data>
-    <data name="ExtensionMemberInNonExtensionTypeLooksSuspiciousMessage" xml:space="preserve">
-        <value>Extension member in non-extension type looks suspicious</value>
-    </data>
     <data name="ExtensionMemberShouldBeStaticMessage" xml:space="preserve">
         <value>Extension member should be static</value>
-    </data>
-    <data name="ExtensionTypeDoesnTHaveAnyExtensionMembersMessage" xml:space="preserve">
-        <value>Extension type doesn't have any extension members</value>
     </data>
     <data name="FormatStringCanBeReplacedWithAnInterpolatedString" xml:space="preserve">
         <value>Format string can be replaced with an interpolated string</value>
