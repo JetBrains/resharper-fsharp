@@ -10,8 +10,6 @@ open JetBrains.ReSharper.Psi.ExtensionsAPI.Caches2
 
 [<ElementProblemAnalyzer(typeof<IFSharpTypeElementDeclaration>,
                          HighlightingTypes = [| typeof<ExtensionAttributeIsRedundantWarning>
-                                                typeof<ExtensionMemberInNonExtensionTypeWarning>
-                                                typeof<ExtensionTypeWithNoExtensionMembersWarning>
                                                 typeof<ExtensionMemberShouldBeStaticWarning> |])>]
 type  ExtensionAttributeAnalyzer() =
     inherit ElementProblemAnalyzer<IFSharpTypeElementDeclaration>()
@@ -31,29 +29,18 @@ type  ExtensionAttributeAnalyzer() =
         let mutable typeDeclHasExtensionAttr = false
         let membersMayHaveExtensionAttrs = mayHaveExtensions typeElement
 
-        let typeAttributeIsRequired = not data.IsFSharp80Supported
-
         for attr in typeDeclaration.GetAttributes() do
             if not typeDeclHasExtensionAttr && isExtension attr then
                 typeDeclHasExtensionAttr <- true
 
-                if not typeAttributeIsRequired then
+                if data.IsFSharp80Supported then
                     consumer.AddHighlighting(ExtensionAttributeIsRedundantWarning(attr))
-                elif not membersMayHaveExtensionAttrs then
-                    consumer.AddHighlighting(ExtensionTypeWithNoExtensionMembersWarning(attr))
 
         if not typeDeclHasExtensionAttr && not membersMayHaveExtensionAttrs then () else
-
-        let typeHasExtensionAttr =
-            typeDeclHasExtensionAttr ||
-            typeElement.HasAttributeInstance(PredefinedType.EXTENSION_ATTRIBUTE_CLASS, false)
 
         for memberDecl in typeDeclaration.MemberDeclarations do
             for attr in memberDecl.GetAttributes() do
                 if not (isExtension attr) then () else
-
-                if typeAttributeIsRequired && not typeHasExtensionAttr then
-                    consumer.AddHighlighting(ExtensionMemberInNonExtensionTypeWarning(attr))
 
                 let memberDeclaration = memberDecl.As<IMemberDeclaration>()
                 if isNotNull memberDeclaration && not memberDeclaration.IsStatic then

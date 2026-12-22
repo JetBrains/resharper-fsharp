@@ -116,8 +116,6 @@ type CSharpResolveTest() =
     [<Test>] member x.``Properties 24 - Accessor modifiers - Private setter - Auto``() = x.DoNamedTest()
     [<Test>] member x.``Properties 25 - Accessor modifiers - Private setter``() = x.DoNamedTest()
 
-    [<FSharpLanguageLevel(FSharpLanguageLevel.FSharp70)>]
-    [<Test>] member x.``Module bindings - Extension 01 - F# 7``() = x.DoNamedTest()
     [<FSharpLanguageLevel(FSharpLanguageLevel.FSharp80)>]
     [<Test>] member x.``Module bindings - Extension 02 - F# 8``() = x.DoNamedTest()
 

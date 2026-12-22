@@ -103,7 +103,6 @@
     <Compile Include="src\QuickFixes\ToAbstractFixTest.fs" />
     <Compile Include="src\QuickFixes\RemoveYieldTest.fs" />
     <Compile Include="src\QuickFixes\RemoveRedundantQualifierTest.fs" />
-    <Compile Include="src\QuickFixes\AddExtensionAttributeTest.fs" />
     <Compile Include="src\QuickFixes\AddParensToApplicationTest.fs" />
     <Compile Include="src\QuickFixes\NamespaceToModuleTest.fs" />
     <Compile Include="src\QuickFixes\SimplifyListConsPatTest.fs" />
