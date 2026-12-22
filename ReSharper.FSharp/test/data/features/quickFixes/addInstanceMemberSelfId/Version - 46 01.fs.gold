@@ -1,4 +1,0 @@
-﻿module Say
-
-type T() =
-    member x.{caret}M() = ()

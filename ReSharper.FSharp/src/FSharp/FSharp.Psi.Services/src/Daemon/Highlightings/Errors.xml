@@ -120,21 +120,6 @@
     <QuickFix>RemoveUnusedOpensFix</QuickFix>
   </Warning>
 
-  <Warning staticGroup="FSharpErrors" name="ExtensionMemberInNonExtensionType">
-    <Parameter type="IAttribute" name="attr"/>
-    <Range>attr.GetHighlightingRange()</Range>
-    <Behavour overlapResolvePolicy="NONE"/>
-    <Message resourceName="ExtensionMemberInNonExtensionTypeLooksSuspiciousMessage"/>
-    <QuickFix>AddExtensionAttributeFix</QuickFix>
-  </Warning>
-
-  <Warning staticGroup="FSharpErrors" name="ExtensionTypeWithNoExtensionMembers">
-    <Parameter type="IAttribute" name="attr"/>
-    <Range>attr.GetHighlightingRange()</Range>
-    <Behavour attributeID="DEADCODE" overlapResolvePolicy="NONE"/>
-    <Message resourceName="ExtensionTypeDoesnTHaveAnyExtensionMembersMessage"/>
-  </Warning>
-
   <Warning staticGroup="FSharpErrors" name="ExtensionAttributeIsRedundant">
     <Parameter type="IAttribute" name="attribute"/>
     <Range>attribute.GetHighlightingRange()</Range>
