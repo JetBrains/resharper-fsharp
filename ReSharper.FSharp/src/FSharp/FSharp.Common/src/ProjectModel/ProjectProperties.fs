@@ -38,7 +38,7 @@ type FSharpProjectConfiguration() as this =
 
     override this.WriteConfiguration(writer, stringIntern) =
         base.WriteConfiguration(writer, stringIntern)
-        writer.WriteEnum(configuration.LanguageVersion)
+        writer.WriteEnumUtf8(configuration.LanguageVersion)
 
         match configuration.Nullable with
         | None -> writer.WriteBool(false)
@@ -48,7 +48,7 @@ type FSharpProjectConfiguration() as this =
 
     override this.ReadConfiguration(reader, stringIntern) =
         base.ReadConfiguration(reader, stringIntern)
-        configuration.LanguageVersion <- reader.ReadEnum(FSharpLanguageVersion.Default)
+        configuration.LanguageVersion <- reader.ReadEnumUtf8(FSharpLanguageVersion.Default)
 
         if reader.ReadBool() then
             configuration.Nullable <- Some(reader.ReadBool())
